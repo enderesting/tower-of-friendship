@@ -28,5 +28,5 @@ void fragment() {
     uv = rotate(uv, angle);
     float g = stripe(uv);
     vec3 col = mix(color_one, color_two, smoothstep(0.0, blur, g));
-    COLOR = vec4(col, 1.0);
+    COLOR *= vec4(col, 1.0);
 }
