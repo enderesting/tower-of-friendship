@@ -229,8 +229,12 @@ position = Vector2(1712, 784)
 
 [node name="Gameover" type="CanvasLayer" parent="." unique_id=1704436277]
 unique_name_in_owner = true
-visible = false
 script = SubResource("GDScript_7jktm")
+
+[node name="bugs_heaven" type="Sprite2D" parent="Gameover" unique_id=761101701]
+position = Vector2(963.50006, 546.55005)
+scale = Vector2(1.0954005, 0.537414)
+texture = ExtResource("6_bhb63")
 
 [node name="ColorRect" type="ColorRect" parent="Gameover" unique_id=1400017817]
 anchors_preset = 15
@@ -238,14 +242,47 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+color = Color(0, 0, 0, 0.7882353)
 
-[node name="bugs_heaven" type="Sprite2D" parent="Gameover" unique_id=761101701]
-position = Vector2(963.50006, 546.55005)
-scale = Vector2(1.0954005, 0.537414)
-texture = ExtResource("6_bhb63")
+[node name="VBoxContainer" type="VBoxContainer" parent="Gameover" unique_id=1011301231]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -129.5
+offset_right = 256.0
+offset_bottom = 129.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
 
-[node name="Label" type="Label" parent="Gameover" unique_id=2077058711]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Label" type="Label" parent="Gameover/VBoxContainer" unique_id=2077058711]
+layout_mode = 2
+theme = ExtResource("6_elju3")
+theme_override_font_sizes/font_size = 104
 text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Button" type="Button" parent="Gameover/VBoxContainer" unique_id=527783950]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme = ExtResource("6_elju3")
+text = "Try Again
+"
+
+[node name="Button2" type="Button" parent="Gameover/VBoxContainer" unique_id=1153675922]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme = ExtResource("6_elju3")
+text = "Back to Lobby"
+
+[node name="Button3" type="Button" parent="Gameover/VBoxContainer" unique_id=131033068]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme = ExtResource("6_elju3")
+text = "Exit"
