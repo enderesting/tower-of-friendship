@@ -1,71 +1,61 @@
-extends Node2D
+extends Node
 
 @export var scoop_normal_texture: Texture2D
 @export var scoop_special_texture: Texture2D
 
 var lives = 3
 
-var player_keys = {
-	1: KEY_A,
-	2: KEY_B,
-	3: KEY_C,
-	4: KEY_D,
-	5: KEY_E,
-	6: KEY_F,
-	7: KEY_G,
-	8: KEY_H,
-	9: KEY_J,
-	10: KEY_K,
-}
-var player_colors = {
-	1: Color("#FF6B6B"),
-	2: Color("#FFA94D"),
-	3: Color("#FFD43B"),
-	4: Color("#A9E34B"),
-	5: Color("#38D9A9"),
-	6: Color("#22B8CF"),
-	7: Color("#4DABF7"),
-	8: Color("#748FFC"),
-	9: Color("#B197FC"),
-	10: Color("#FF8FAB"),
-}
-
 const NORMAL = 0
 const SPECIAL = 1
 
+const NEXT_SCOOPS = 3
+
 var scoop_position
 var scoop_scale
-var next_keys
+var next_player_ids
 var next_scoop_spr
+
+@onready var player_manager = PlayerManager.instance
 
 func _ready() -> void:
 	scoop_position = %Scoop1.position
 	scoop_scale = %Scoop1.scale
 	
+	player_manager.game_started.connect(_on_started)
+
+func sample_next_player():
+	return randi_range(0, player_manager.player_count() - 1)
+
+func _on_started():
 	## next scoop logic
-	next_keys = [player_keys.values().pick_random(), player_keys.values().pick_random(), player_keys.values().pick_random()]
+	next_player_ids = [sample_next_player(), sample_next_player(), sample_next_player()]
 	next_scoop_spr = [%Next_0, %Next_1, %Next_2]
 
-	for i in range(3):
-		var scoop_player_id = player_keys.find_key(next_keys[i])
-		next_scoop_spr[i].modulate = player_colors[scoop_player_id]
+	refresh_next_scoop_colors()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not player_manager.started:
+		return
+
 	if event is InputEventKey and event.pressed and not event.echo:
-		
-		if event.keycode == next_keys[0]:
+		if event.keycode == player_manager.player_keys[next_player_ids[0]]:
+			var player_id = next_player_ids[0]
 			
-			var player_id = player_keys.find_key(event.keycode)
-			if player_id:
-				spawn_scoop(NORMAL, player_colors[player_id])
-				next_keys.pop_front()
-				next_keys.append(player_keys.values().pick_random())
+			spawn_scoop(NORMAL, player_manager.player_colors[player_id])
+			next_player_ids.pop_front()
+			next_player_ids.append(sample_next_player())
 			#TODO implement SPECIAL scoop (holding down key)
+			refresh_next_scoop_colors()
 		else:
 			lives -=1
 			%Lives.text="Lives: "+ str(lives)
 			if lives == 0:
 				game_over()
+
+func refresh_next_scoop_colors():
+	for i in range(NEXT_SCOOPS):
+		var scoop_player_id = next_player_ids[i]
+		next_scoop_spr[i].modulate = player_manager.player_colors[scoop_player_id]
 
 func spawn_scoop(scoop_type, scoop_color: Color) -> void:
 	var scoop = Sprite2D.new()
