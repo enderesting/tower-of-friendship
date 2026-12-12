@@ -6,7 +6,7 @@ static var instance: PlayerManager
 signal game_started
 
 const PLAYER_CAP := 10
-const START_DURATION := 2
+const START_DURATION := 0.1
 
 const COLOR_CODES := [
 	Color("#FF6B6B"),
@@ -49,6 +49,8 @@ func _ready() -> void:
 	
 	player_colors = COLOR_CODES.duplicate()
 	player_colors.shuffle()
+
+	show()
 
 
 func _input(event: InputEvent) -> void:
@@ -116,12 +118,12 @@ func add_player(keycode):
 	
 	var player_id = len(player_badges)
 
-	var instance = badge_scene.instantiate()
-	instance.keycode = keycode
-	instance.position = badge_positions[player_id]
-	instance.color = player_colors[player_id]
-	badge_container.add_child(instance)
-	player_badges[keycode] = instance
+	var new_instance = badge_scene.instantiate()
+	new_instance.keycode = keycode
+	new_instance.position = badge_positions[player_id]
+	new_instance.color = player_colors[player_id]
+	badge_container.add_child(new_instance)
+	player_badges[keycode] = new_instance
 	player_keys.append(keycode)
 	set_player_armed(keycode, true)
 

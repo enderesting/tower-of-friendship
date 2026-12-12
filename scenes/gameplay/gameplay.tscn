@@ -5,11 +5,11 @@
 [ext_resource type="Shader" uid="uid://bejodscrtrh6d" path="res://scenes/gameplay/background.gdshader" id="3_lb4ud"]
 [ext_resource type="Texture2D" uid="uid://dn3luqmg4k6jj" path="res://temp_assets/cone.svg" id="3_pa1on"]
 [ext_resource type="Texture2D" uid="uid://ceiswobw7c8lj" path="res://temp_assets/speech-bubble-148487_640-704927093.png" id="4_elju3"]
-[ext_resource type="Texture2D" uid="uid://b0miaiutgny1u" path="res://temp_assets/ball.svg" id="5_lb4ud"]
 [ext_resource type="Texture2D" uid="uid://bdm5r1qhv6mbf" path="res://temp_assets/bugs_heaven.jpg" id="6_bhb63"]
 [ext_resource type="Theme" uid="uid://drpuwefvd75t5" path="res://theme.tres" id="6_elju3"]
 [ext_resource type="FontFile" uid="uid://qhk7kib7xyi1" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="6_gh441"]
 [ext_resource type="Script" uid="uid://qepy4i3aw53v" path="res://scenes/start_screen/player_manager.gd" id="6_pa1on"]
+[ext_resource type="PackedScene" uid="uid://c5vlrw8jyyhxq" path="res://scenes/scoop/next_scoop.tscn" id="8_bhb63"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_elju3"]
 shader = ExtResource("3_lb4ud")
@@ -20,7 +20,22 @@ shader_parameter/line_count = 20.0
 shader_parameter/speed = 1.5
 shader_parameter/blur = 0.0
 
+[sub_resource type="Gradient" id="Gradient_lb4ud"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pvrqi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lb4ud"]
+bg_color = Color(1, 1, 1, 0.8784314)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="GDScript" id="GDScript_7jktm"]
 script/source = "extends CanvasLayer
@@ -35,7 +50,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("6_elju3")
 script = ExtResource("1_0w2j2")
-scoop_normal_texture = ExtResource("2_gh441")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1227386222]
 material = SubResource("ShaderMaterial_elju3")
@@ -43,9 +57,15 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -5384.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 0.60784316, 1)
+
+[node name="Line2D" type="Line2D" parent="ColorRect" unique_id=1266058685]
+points = PackedVector2Array(952, 6472, 960, 0)
+width = 2000.0
+gradient = SubResource("Gradient_lb4ud")
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=19868075]
 layout_mode = 1
@@ -59,57 +79,79 @@ grow_vertical = 0
 color = Color(0.61960787, 1, 1, 1)
 
 [node name="Cone2" type="Sprite2D" parent="." unique_id=1450638140]
-position = Vector2(956.5, 874)
+position = Vector2(956.50006, 879.99994)
 scale = Vector2(2.78125, 2.234375)
 texture = ExtResource("3_pa1on")
 
-[node name="Scoop1" type="Sprite2D" parent="." unique_id=1156658614]
+[node name="Scoop1" type="TextureRect" parent="." unique_id=1848376524]
 unique_name_in_owner = true
-visible = false
-position = Vector2(956, 816)
+layout_mode = 0
+offset_left = 912.0
+offset_top = 776.0
+offset_right = 1260.0
+offset_bottom = 1132.0
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_gh441")
 
-[node name="speech_bubble" type="Sprite2D" parent="." unique_id=548402496]
+[node name="SpeechBubble" type="Sprite2D" parent="." unique_id=1630559450]
+unique_name_in_owner = true
+clip_children = 2
 position = Vector2(1161.5, 776)
-scale = Vector2(0.22734375, 0.2413793)
+scale = Vector2(0.3103448, 0.31034482)
 texture = ExtResource("4_elju3")
-flip_h = true
 
-[node name="Next_0" type="Sprite2D" parent="." unique_id=485509852]
-unique_name_in_owner = true
-modulate = Color(1, 0.41960785, 0.41960785, 1)
-position = Vector2(1123.5, 759.00006)
-scale = Vector2(1.4687495, 1.2832017)
-texture = ExtResource("5_lb4ud")
+[node name="Nexts" type="Node2D" parent="SpeechBubble" unique_id=729524289]
+scale = Vector2(0.73255223, 0.7777779)
 
-[node name="Next_1" type="Sprite2D" parent="." unique_id=1956438067]
-unique_name_in_owner = true
-modulate = Color(1, 0.41960785, 0.41960785, 1)
-position = Vector2(1164.5, 780.00006)
-scale = Vector2(0.93749976, 0.8476558)
-texture = ExtResource("5_lb4ud")
+[node name="NextScoop1" parent="SpeechBubble/Nexts" unique_id=1826640148 instance=ExtResource("8_bhb63")]
+offset_left = -323.2989
+offset_top = -198.85721
+offset_right = -76.975876
+offset_bottom = 33.14279
 
-[node name="Next_2" type="Sprite2D" parent="." unique_id=805730169]
-unique_name_in_owner = true
-modulate = Color(1, 0.41960785, 0.41960785, 1)
-position = Vector2(1199.5, 780.00006)
-scale = Vector2(0.93749976, 0.8476558)
-texture = ExtResource("5_lb4ud")
+[node name="NextScoop2" parent="SpeechBubble/Nexts" unique_id=2120686346 instance=ExtResource("8_bhb63")]
+offset_left = -41.78689
+offset_top = -33.142937
+offset_right = 72.57744
+offset_bottom = 74.57142
 
-[node name="Time" type="Label" parent="." unique_id=1616474140]
+[node name="NextScoop3" parent="SpeechBubble/Nexts" unique_id=1529326449 instance=ExtResource("8_bhb63")]
+offset_left = 134.15813
+offset_top = -33.142937
+offset_right = 248.52246
+offset_bottom = 74.57142
+
+[node name="NextSpawn" type="Marker2D" parent="SpeechBubble" unique_id=880037452]
+position = Vector2(330.27783, 12.888916)
+scale = Vector2(0.73255223, 0.7777778)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=731709717]
+position = Vector2(960, 540)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=391580440]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1850768206]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_elju3")
+
+[node name="Time" type="Label" parent="CanvasLayer/Control" unique_id=1616474140]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="Timer" type="Timer" parent="Time" unique_id=235246284]
+[node name="Timer" type="Timer" parent="CanvasLayer/Control/Time" unique_id=235246284]
 
-[node name="Points" type="Label" parent="." unique_id=1887595618]
+[node name="Points" type="Label" parent="CanvasLayer/Control" unique_id=1887595618]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="Lives" type="Label" parent="." unique_id=1775537441]
+[node name="Lives" type="Label" parent="CanvasLayer/Control" unique_id=1775537441]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 40.0
@@ -120,7 +162,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 96
 text = "Lives: 3"
 
-[node name="StartScreen" type="ColorRect" parent="." unique_id=2084152927]
+[node name="StartScreen" type="ColorRect" parent="CanvasLayer/Control" unique_id=2084152927]
 visible = false
 material = SubResource("ShaderMaterial_elju3")
 layout_mode = 1
@@ -132,7 +174,7 @@ grow_vertical = 2
 theme = ExtResource("6_elju3")
 script = ExtResource("6_pa1on")
 
-[node name="Prompt" type="Label" parent="StartScreen" unique_id=684486282]
+[node name="Prompt" type="Label" parent="CanvasLayer/Control/StartScreen" unique_id=684486282]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -146,7 +188,24 @@ theme_override_fonts/font = ExtResource("6_gh441")
 theme_override_font_sizes/font_size = 64
 text = "press any key to join!!"
 
-[node name="CountLabel" type="Label" parent="StartScreen" unique_id=1853253853]
+[node name="StartBar" type="ProgressBar" parent="CanvasLayer/Control/StartScreen" unique_id=1157797697]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -328.0
+offset_top = 184.0
+offset_right = 328.0
+offset_bottom = 264.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_pvrqi")
+theme_override_styles/fill = SubResource("StyleBoxFlat_lb4ud")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="CountLabel" type="Label" parent="CanvasLayer/Control/StartScreen" unique_id=1853253853]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -163,23 +222,7 @@ theme_override_font_sizes/font_size = 48
 text = "0/10 players"
 horizontal_alignment = 1
 
-[node name="StartBar" type="ProgressBar" parent="StartScreen" unique_id=1157797697]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -328.0
-offset_top = 224.0
-offset_right = 328.0
-offset_bottom = 251.0
-grow_horizontal = 2
-theme_override_styles/background = SubResource("StyleBoxEmpty_pvrqi")
-max_value = 1.0
-step = 0.0
-show_percentage = false
-
-[node name="Badges" type="Control" parent="." unique_id=886303]
+[node name="Badges" type="Control" parent="CanvasLayer/Control" unique_id=886303]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -188,47 +231,52 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BadgePositions" type="Control" parent="." unique_id=1705599560]
+[node name="BadgePositions" type="Control" parent="CanvasLayer/Control" unique_id=1705599560]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Marker0" type="Marker2D" parent="BadgePositions" unique_id=1969742151]
+[node name="Marker0" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1969742151]
 position = Vector2(234, 370)
 
-[node name="Marker1" type="Marker2D" parent="BadgePositions" unique_id=1740251475]
+[node name="Marker1" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1740251475]
 position = Vector2(426, 562)
 
-[node name="Marker2" type="Marker2D" parent="BadgePositions" unique_id=1337465638]
+[node name="Marker2" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1337465638]
 position = Vector2(314, 826)
 
-[node name="Marker3" type="Marker2D" parent="BadgePositions" unique_id=202373203]
+[node name="Marker3" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=202373203]
 position = Vector2(666, 362)
 
-[node name="Marker4" type="Marker2D" parent="BadgePositions" unique_id=1290724492]
+[node name="Marker4" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1290724492]
 position = Vector2(637, 800)
 
-[node name="Marker5" type="Marker2D" parent="BadgePositions" unique_id=993389669]
+[node name="Marker5" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=993389669]
 position = Vector2(1186, 354)
 
-[node name="Marker6" type="Marker2D" parent="BadgePositions" unique_id=77578765]
+[node name="Marker6" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=77578765]
 position = Vector2(1626, 298)
 
-[node name="Marker7" type="Marker2D" parent="BadgePositions" unique_id=1735665068]
+[node name="Marker7" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1735665068]
 position = Vector2(1576, 512)
 
-[node name="Marker8" type="Marker2D" parent="BadgePositions" unique_id=1742275118]
+[node name="Marker8" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1742275118]
 position = Vector2(1264, 640)
 
-[node name="Marker9" type="Marker2D" parent="BadgePositions" unique_id=410040686]
+[node name="Marker9" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=410040686]
 position = Vector2(1712, 784)
 
 [node name="Gameover" type="CanvasLayer" parent="." unique_id=1704436277]
 unique_name_in_owner = true
+visible = false
 script = SubResource("GDScript_7jktm")
 
 [node name="bugs_heaven" type="Sprite2D" parent="Gameover" unique_id=761101701]
