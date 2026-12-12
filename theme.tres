@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://drpuwefvd75t5"]
+
+[ext_resource type="FontFile" uid="uid://qhk7kib7xyi1" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="1_e1x85"]
+
+[resource]
+default_font = ExtResource("1_e1x85")
+Label/constants/outline_size = 4

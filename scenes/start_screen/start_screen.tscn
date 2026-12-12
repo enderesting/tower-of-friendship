@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://cun44qor67q26"]
+
+[ext_resource type="Script" uid="uid://qepy4i3aw53v" path="res://scenes/start_screen/player_manager.gd" id="1_pvrqi"]
+[ext_resource type="FontFile" uid="uid://qhk7kib7xyi1" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="2_wsdqa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pvrqi"]
+
+[node name="StartScreen" type="Control" unique_id=1961407407]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pvrqi")
+
+[node name="Prompt" type="Label" parent="." unique_id=684486282]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 40.0
+offset_right = 20.0
+offset_bottom = 63.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_wsdqa")
+theme_override_font_sizes/font_size = 64
+text = "press any key to join!!"
+
+[node name="CountLabel" type="Label" parent="." unique_id=1853253853]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -323.0
+offset_top = 144.0
+offset_right = 323.0
+offset_bottom = 238.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.82606, 0.82606006, 0.82606, 1)
+theme_override_fonts/font = ExtResource("2_wsdqa")
+theme_override_font_sizes/font_size = 48
+text = "0/10 players"
+horizontal_alignment = 1
+
+[node name="StartBar" type="ProgressBar" parent="." unique_id=1157797697]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -328.0
+offset_top = 224.0
+offset_right = 328.0
+offset_bottom = 251.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_pvrqi")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="Badges" type="Control" parent="." unique_id=886303]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BadgePositions" type="Control" parent="." unique_id=1705599560]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marker0" type="Marker2D" parent="BadgePositions" unique_id=1969742151]
+position = Vector2(234, 370)
+
+[node name="Marker1" type="Marker2D" parent="BadgePositions" unique_id=1740251475]
+position = Vector2(426, 562)
+
+[node name="Marker2" type="Marker2D" parent="BadgePositions" unique_id=1337465638]
+position = Vector2(314, 826)
+
+[node name="Marker3" type="Marker2D" parent="BadgePositions" unique_id=202373203]
+position = Vector2(666, 362)
+
+[node name="Marker4" type="Marker2D" parent="BadgePositions" unique_id=1290724492]
+position = Vector2(637, 800)
+
+[node name="Marker5" type="Marker2D" parent="BadgePositions" unique_id=993389669]
+position = Vector2(1186, 354)
+
+[node name="Marker6" type="Marker2D" parent="BadgePositions" unique_id=77578765]
+position = Vector2(1626, 298)
+
+[node name="Marker7" type="Marker2D" parent="BadgePositions" unique_id=1735665068]
+position = Vector2(1576, 512)
+
+[node name="Marker8" type="Marker2D" parent="BadgePositions" unique_id=1742275118]
+position = Vector2(1264, 640)
+
+[node name="Marker9" type="Marker2D" parent="BadgePositions" unique_id=410040686]
+position = Vector2(1712, 784)

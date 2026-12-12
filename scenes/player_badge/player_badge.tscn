@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bcb11msgb8tlp"]
+
+[ext_resource type="Texture2D" uid="uid://bv6g0fvixio0f" path="res://assets/temp-scoop.png" id="1_dj3mh"]
+[ext_resource type="Script" uid="uid://cklpvef1nwsax" path="res://scenes/player_badge/player_badge.gd" id="1_h5srf"]
+[ext_resource type="Theme" uid="uid://drpuwefvd75t5" path="res://theme.tres" id="2_8ty30"]
+[ext_resource type="FontFile" uid="uid://qhk7kib7xyi1" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="2_xytqc"]
+
+[node name="PlayerBadge" type="Control" unique_id=1188920818]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 96.0
+offset_bottom = 100.36365
+script = ExtResource("1_h5srf")
+
+[node name="Scoop" type="TextureRect" parent="." unique_id=627811326]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_dj3mh")
+expand_mode = 4
+
+[node name="Key" type="Label" parent="." unique_id=796134236]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -0.36364746
+offset_right = 20.0
+offset_bottom = 47.636353
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_8ty30")
+theme_override_fonts/font = ExtResource("2_xytqc")
+theme_override_font_sizes/font_size = 32
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
