@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://wtkggeq03phy"]
+
+[ext_resource type="Texture2D" uid="uid://bdm5r1qhv6mbf" path="res://temp_assets/bugs_heaven.jpg" id="1_jhk8j"]
+
+[sub_resource type="GDScript" id="GDScript_7jktm"]
+script/source = "extends CanvasLayer
+"
+
+[node name="Gameover" type="CanvasLayer" unique_id=995073920]
+script = SubResource("GDScript_7jktm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1750771328]
+offset_right = 1154.0
+offset_bottom = 650.0
+color = Color(0, 0, 0, 1)
+
+[node name="bugs_heaven" type="Sprite2D" parent="." unique_id=1278099879]
+position = Vector2(576.5, 327.25003)
+scale = Vector2(0.65587735, 0.32177976)
+texture = ExtResource("1_jhk8j")
+
+[node name="Label" type="Label" parent="." unique_id=1868566521]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Game Over"
