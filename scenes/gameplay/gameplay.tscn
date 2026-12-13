@@ -79,7 +79,7 @@ grow_vertical = 0
 color = Color(0.8955029, 0.9999998, 0.93967146, 1)
 
 [node name="Cone" type="Sprite2D" parent="." unique_id=543766236]
-position = Vector2(960, 848)
+position = Vector2(960.00006, 788)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("5_bhb63")
 
@@ -92,9 +92,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -125.0
-offset_top = -80.0
+offset_top = -140.0
 offset_right = 125.0
-offset_bottom = 175.74713
+offset_bottom = 115.74713
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_gh441")
@@ -167,20 +167,26 @@ theme = ExtResource("6_elju3")
 [node name="Timer" type="Timer" parent="CanvasLayer/Control" unique_id=235246284]
 unique_name_in_owner = true
 
-[node name="TimeLabel" type="Label" parent="CanvasLayer/Control/Timer" unique_id=1616474140]
+[node name="TimeLabel" type="Label" parent="CanvasLayer/Control" unique_id=1616474140]
 unique_name_in_owner = true
-offset_left = 40.0
-offset_top = 24.0
-offset_right = 294.0
-offset_bottom = 164.0
+layout_mode = 0
+offset_left = 1288.0
+offset_right = 1542.0
+offset_bottom = 140.0
 theme = ExtResource("6_elju3")
 theme_override_font_sizes/font_size = 96
 text = "Time:"
 
-[node name="Points" type="Label" parent="CanvasLayer/Control" unique_id=1887595618]
+[node name="PointsLabel" type="Label" parent="CanvasLayer/Control" unique_id=1887595618]
+unique_name_in_owner = true
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 8.0
+offset_top = 923.0
+offset_right = 349.0
+offset_bottom = 1063.0
+theme = ExtResource("6_elju3")
+theme_override_font_sizes/font_size = 96
+text = "Points: "
 
 [node name="Lives" type="Label" parent="CanvasLayer/Control" unique_id=1775537441]
 unique_name_in_owner = true
@@ -375,3 +381,7 @@ size_flags_horizontal = 4
 theme = ExtResource("6_elju3")
 theme_override_font_sizes/font_size = 25
 text = "Exit"
+
+[connection signal="pressed" from="Gameover/VBoxContainer/Try Again" to="." method="_on_try_again_pressed"]
+[connection signal="pressed" from="Gameover/VBoxContainer/Back to Lobby" to="." method="_on_back_to_lobby_pressed"]
+[connection signal="pressed" from="Gameover/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

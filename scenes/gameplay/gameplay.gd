@@ -7,6 +7,13 @@ extends Node
 
 const NEXT_SCOOPS = 3
 
+#TODO difficulty levels?
+const INITIAL_TIME = 30
+const DEDUCTION = -5
+
+const INCORRECT = 0
+const CORRECT = 1
+
 var scoop_position
 var next_player_ids
 var next_scoop_spr
@@ -23,19 +30,14 @@ var next_scoop_spr
 var next_scoop_spr_scales := []
 var next_scoop_spr_positions := []
 
-const INCORRECT = 0
-const CORRECT = 1
-#TODO difficulty levels?
-const DEDUCTION = -5
-
 var last_scoop = INCORRECT
 var last_scoop_timestamp = -1
-var combo = 0
-var points = 0
+var combo = 1.0
+var player_count = 0.0
+var points = 0.0
+var high_score = 0
 
 func _ready() -> void:
-	timer.timeout.connect(_on_countdown_finished)
-	update_time_label()
 	scoop_position = %Scoop1.position
 	%Scoop1.hide()
 
@@ -50,6 +52,12 @@ func sample_next_player():
 	return randi_range(0, player_manager.player_count() - 1)
 
 func _on_started():
+	player_count = player_manager.player_keys.size()
+	timer.timeout.connect(_on_countdown_finished)
+	timer.start(INITIAL_TIME)
+	%TimeLabel.show()
+	update_time_label()
+	
 	## next scoop logic
 	next_player_ids = [sample_next_player(), sample_next_player(), sample_next_player()]
 
@@ -71,17 +79,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		var player_id = player_manager.player_keys.find(event.keycode)
 		spawn_scoop(Scoop.Type.NORMAL, player_id)
 		
-		
-		
 		if event.keycode == player_manager.player_keys[next_player_ids[0]]:
 			next_player_ids.pop_front()
 			next_player_ids.append(sample_next_player())
 			#TODO implement SPECIAL scoop (holding down key)
 			bring_next_scoop_colors()
-			if last_scoop_timestamp != -1:
+			
+			if last_scoop == CORRECT:
 				var time_diff = Time.get_ticks_msec() - last_scoop_timestamp
 				if time_diff < 500:
 					combo += 1
+				#FIXME better formula???????
+				var multiplier = combo*player_count
+				var new_points = (points + multiplier) - int((points + multiplier))%5
+				points = max(new_points, points+1)
+			else:
+				points = ceil(points + log(player_count)*combo)
+				
+			%PointsLabel.text = "Points: " + str(int(points))
 			last_scoop_timestamp = Time.get_ticks_msec()
 			last_scoop = CORRECT
 		else:
@@ -90,6 +105,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			#if lives == 0:
 				#game_over()
 			last_scoop = INCORRECT
+			combo = 1
 			change_timer(DEDUCTION)
 			next_scoop_spr[0].shake()
 			next_scoop_spr[0].spin()
@@ -157,6 +173,28 @@ func _on_countdown_finished() -> void:
 	game_over()
 	
 func game_over() -> void:
+	if points > high_score:
+		high_score = points
 	%Gameover.visible = true
 	get_tree().paused = true
+
+func clear_round() -> void:
+	last_scoop = INCORRECT
+	last_scoop_timestamp = -1
+	combo = 1.0
+	player_count = 0.0
+	points = 0.0
+	#TODO kill all scoops
 	
+func _on_try_again_pressed() -> void:
+	clear_round()
+	#TODO restart game
+	pass # Replace with function body.	
+	
+func _on_back_to_lobby_pressed() -> void:
+	clear_round()
+	#TODO go return to lobby
+	pass # Replace with function body.
+	
+func _on_exit_pressed() -> void:
+	get_tree().quit()
