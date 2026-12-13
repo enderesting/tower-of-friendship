@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bxqvrdnjv2x8c"]
+
+[ext_resource type="AudioStream" uid="uid://cdhid5qokir32" path="res://assets/tower_of_friendship_bgm.ogg" id="1_05ggv"]
+
+[node name="Music" type="Node" unique_id=1508207616]
+
+[node name="Player" type="AudioStreamPlayer" parent="." unique_id=1591407046]
+stream = ExtResource("1_05ggv")
+volume_db = -9.0
+autoplay = true

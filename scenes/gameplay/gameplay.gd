@@ -86,7 +86,7 @@ func _on_started():
 	
 	%PointsLabel.text = "Points: " + str(int(points))
 	%HighScoreLabel.text = "High Score: " + str(int(high_score))
-	%ComboLabel.text = "Combo:\n" + str(combo-1)
+	update_combo_label()
 	update_time_label()
 	
 	## next scoop logic
@@ -142,7 +142,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				var time_diff = Time.get_ticks_msec() - last_scoop_timestamp
 				if is_special:
 					combo += SPECIAL_COMBO_BONUS
-					%ComboLabel.text = "Combo:\n" + str(combo-1)
 					show_plus_combo_indicator(SPECIAL_COMBO_BONUS)
 					start_show_combo_timer()
 				else:
@@ -154,7 +153,6 @@ func _unhandled_input(event: InputEvent) -> void:
 						else:
 							combo = 1
 							start_show_combo_timer()
-						%ComboLabel.text = "Combo:\n" + str(combo-1)
 						
 				#FIXME better formula???????
 				var multiplier = combo * player_count 
@@ -170,7 +168,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				
 				last_scoop = INCORRECT
 				combo = 1
-				%ComboLabel.text = "Combo:\n" + str(combo-1)
 				%ComboTimer.stop()
 				%ComboTimerBar.hide()
 				deduction_stack += DEDUCTION
@@ -182,6 +179,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			
 			player_manager.get_player_badge(player_id).set_decorated(false)
 			charge_timers.erase(player_id)
+			update_combo_label()
 
 func bring_next_scoop_colors():
 	var instance = next_scoop_scene.instantiate()
@@ -257,6 +255,9 @@ func animate_popup(label: Label, message: String, old_tween: Tween) -> Tween:
 func update_time_label() -> void:
 	%TimeLabel.text = "Time: " + str(ceili(timer.time_left))
 
+func update_combo_label() -> void:
+	%ComboLabel.text = "Combo:\n" + str(combo-1)
+
 func update_combo_time_bar() -> void:
 	%ComboTimerBar.value = %ComboTimer.time_left
 
@@ -276,6 +277,8 @@ func change_timer(increment: int) -> void:
 		update_time_label()
 
 func _on_combo_timer_finished() -> void:
+	combo = 1
+	update_combo_label()
 	%ComboTimerBar.hide()
 
 func _on_countdown_finished() -> void:
