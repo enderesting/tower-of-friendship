@@ -25,6 +25,11 @@ var next_scoop_spr
 @onready var next_scoop_spr_spawn := speech_bubble.get_node("NextSpawn")
 @onready var speech_bubble_default_y = speech_bubble.position.y
 @onready var next_scoop_container = %SpeechBubble/Nexts
+@onready var game_start_stream = %GameStartStream
+@onready var game_over_stream = %GameOverStream
+@onready var wrong_scoop_stream = %WrongScoopStream
+@onready var scoop_throw_stream = %ScoopThrowStream
+@onready var scoop_land_stream = %ScoopLandStream
 @onready var timer = %Timer
 
 var next_scoop_spr_scales := []
@@ -52,6 +57,7 @@ func sample_next_player():
 	return randi_range(0, player_manager.player_count() - 1)
 
 func _on_started():
+	game_start_stream.play()
 	player_count = player_manager.player_keys.size()
 	timer.timeout.connect(_on_countdown_finished)
 	timer.start(INITIAL_TIME)
@@ -78,6 +84,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		var player_id = player_manager.player_keys.find(event.keycode)
 		spawn_scoop(Scoop.Type.NORMAL, player_id)
+		scoop_throw_stream.play()
+		
+		
 		
 		if event.keycode == player_manager.player_keys[next_player_ids[0]]:
 			next_player_ids.pop_front()
@@ -100,6 +109,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			last_scoop_timestamp = Time.get_ticks_msec()
 			last_scoop = CORRECT
 		else:
+			wrong_scoop_stream.play()
 			#lives -=1
 			#%Lives.text="Lives: "+ str(lives)
 			#if lives == 0:
@@ -147,6 +157,7 @@ func spawn_scoop(scoop_type, player_id) -> void:
 	var y_tween = create_tween()
 	y_tween.tween_property(scoop, "position:y", min(scoop.position.y, scoop_position.y) - 100, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	y_tween.tween_property(scoop, "position:y", scoop_position.y, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	y_tween.tween_callback(scoop_land_stream.play)
 	
 	scoop_position.y -= 50
 
@@ -173,9 +184,12 @@ func _on_countdown_finished() -> void:
 	game_over()
 	
 func game_over() -> void:
+	game_over_stream.play()
 	if points > high_score:
 		high_score = points
 	%Gameover.visible = true
+
+func _on_game_over_stream_finished() -> void:
 	get_tree().paused = true
 
 func clear_round() -> void:

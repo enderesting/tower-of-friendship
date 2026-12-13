@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://qepy4i3aw53v" path="res://scenes/start_screen/player_manager.gd" id="1_pvrqi"]
 [ext_resource type="FontFile" uid="uid://qhk7kib7xyi1" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="2_wsdqa"]
+[ext_resource type="AudioStream" uid="uid://cfp04gd0rw70v" path="res://assets/PlayerJoinSound.mp3" id="3_wsdqa"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pvrqi"]
 
@@ -108,3 +109,7 @@ position = Vector2(1264, 640)
 
 [node name="Marker9" type="Marker2D" parent="BadgePositions" unique_id=410040686]
 position = Vector2(1712, 784)
+
+[node name="PlayerJoinStream" type="AudioStreamPlayer" parent="." unique_id=834371935]
+unique_name_in_owner = true
+stream = ExtResource("3_wsdqa")
