@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dvujp1i4ikf"]
+
+[ext_resource type="PackedScene" uid="uid://dp7mw142chags" path="res://scenes/scoop/scoop_base.tscn" id="1_hwnmx"]
+[ext_resource type="Texture2D" uid="uid://dar03mscnlf8w" path="res://assets/scoops/scoop_0009.png" id="2_hwnmx"]
+[ext_resource type="Texture2D" uid="uid://d2thk3joimqn3" path="res://assets/scoops/scoop_decor_10.png" id="3_34f0v"]
+[ext_resource type="Script" uid="uid://cwifrm6llpg1e" path="res://scenes/scoop/decor.gd" id="4_j2dkf"]
+[ext_resource type="Texture2D" uid="uid://wyjopxsa1nql" path="res://assets/scoops/scoop_decor_90.png" id="5_n7b5f"]
+[ext_resource type="Texture2D" uid="uid://dga4nx23ycpsk" path="res://assets/scoops/scoop_decor_91.png" id="6_34f0v"]
+
+[node name="Scoop" unique_id=363631041 instance=ExtResource("1_hwnmx")]
+texture = ExtResource("2_hwnmx")
+
+[node name="ScoopDecor03" type="TextureRect" parent="." index="0" unique_id=46647999]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.24444444
+anchor_top = 0.22
+anchor_right = 0.35555553
+anchor_bottom = 0.32
+texture = ExtResource("3_34f0v")
+expand_mode = 1
+script = ExtResource("4_j2dkf")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoopDecor05" type="TextureRect" parent="." index="1" unique_id=1583459814]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6111111
+anchor_top = 0.22
+anchor_right = 0.7222222
+anchor_bottom = 0.32
+texture = ExtResource("3_34f0v")
+expand_mode = 1
+script = ExtResource("4_j2dkf")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoopDecor04" type="TextureRect" parent="." index="2" unique_id=1975727530]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32222223
+anchor_top = 0.37
+anchor_right = 0.6777777
+anchor_bottom = 0.6962
+offset_right = -18.776855
+offset_bottom = -19.140663
+scale = Vector2(2.42, 2.42)
+texture = ExtResource("5_n7b5f")
+expand_mode = 1
+script = ExtResource("4_j2dkf")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoopDecor06" type="TextureRect" parent="." index="3" unique_id=2109158986]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3888889
+anchor_top = 0.33
+anchor_right = 0.588889
+anchor_bottom = 0.46999997
+offset_right = -10.561993
+offset_bottom = -8.214874
+scale = Vector2(2.42, 2.42)
+texture = ExtResource("6_34f0v")
+expand_mode = 1
+script = ExtResource("4_j2dkf")
+metadata/_edit_use_anchors_ = true
