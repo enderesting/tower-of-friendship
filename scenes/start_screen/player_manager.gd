@@ -3,6 +3,11 @@ extends Control
 
 static var instance: PlayerManager
 
+static var saved_keys: Array = []
+static var saved_colors: Array = []
+static var restart_pending := false
+static var auto_start := false
+
 signal game_started
 
 const PLAYER_CAP := 10
@@ -54,7 +59,16 @@ func _ready() -> void:
 	player_colors.shuffle()
 
 	show()
-
+	
+	if restart_pending:
+		restart_pending = false
+		player_colors = saved_colors.duplicate()
+		for key in saved_keys:
+			add_player(key)
+		if auto_start:
+			auto_start = false
+			instance.hide()
+			start_game.call_deferred()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and not event.is_echo():

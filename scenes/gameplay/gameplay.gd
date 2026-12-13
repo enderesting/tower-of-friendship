@@ -18,6 +18,9 @@ const CORRECT = 1
 var scoop_position
 var next_player_ids
 var next_scoop_spr
+var is_game_over := false
+
+
 
 @onready var player_manager = PlayerManager.instance
 @onready var camera := $Camera2D
@@ -42,7 +45,7 @@ var last_scoop_timestamp = -1
 var combo = 1.0
 var player_count = 0.0
 var points = 0.0
-var high_score = 0
+static var high_score = 0
 var charge_timers := {}
 
 func _ready() -> void:
@@ -55,7 +58,7 @@ func _ready() -> void:
 		next_scoop_spr_positions.append(spr.position)
 	
 	player_manager.game_started.connect(_on_started)
-
+	
 
 func sample_next_player():
 	return randi_range(0, player_manager.player_count() - 1)
@@ -85,7 +88,7 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not player_manager.started:
+	if not player_manager.started or is_game_over:
 		return
 
 	if event is InputEventKey and not event.echo:
@@ -204,6 +207,8 @@ func _on_countdown_finished() -> void:
 	game_over()
 	
 func game_over() -> void:
+	if is_game_over:
+		return
 	game_over_stream.play()
 	if points > high_score:
 		high_score = points
@@ -212,23 +217,21 @@ func game_over() -> void:
 func _on_game_over_stream_finished() -> void:
 	get_tree().paused = true
 
-func clear_round() -> void:
-	last_scoop = INCORRECT
-	last_scoop_timestamp = -1
-	combo = 1.0
-	player_count = 0.0
-	points = 0.0
-	#TODO kill all scoops
-	
 func _on_try_again_pressed() -> void:
-	clear_round()
-	#TODO restart game
-	pass # Replace with function body.	
-	
+	PlayerManager.saved_keys = player_manager.player_keys.duplicate()
+	PlayerManager.saved_colors = player_manager.player_colors.duplicate()
+	PlayerManager.restart_pending = true
+	PlayerManager.auto_start = true
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
 func _on_back_to_lobby_pressed() -> void:
-	clear_round()
-	#TODO go return to lobby
-	pass # Replace with function body.
-	
+	PlayerManager.saved_keys.clear()
+	PlayerManager.saved_colors.clear()
+	PlayerManager.restart_pending = false
+	PlayerManager.auto_start = false
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
 func _on_exit_pressed() -> void:
 	get_tree().quit()
