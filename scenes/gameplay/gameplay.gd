@@ -203,13 +203,15 @@ func spawn_scoop(scoop_type, player_id) -> void:
 	var camera_tween = create_tween()
 	camera_tween.tween_property(camera, "position:y", camera_y, 1.0).set_trans(Tween.TRANS_QUAD)
 	camera_tween.parallel().tween_property(speech_bubble, "position:y", min(speech_bubble_default_y, camera_y + 400), 1.0).set_trans(Tween.TRANS_QUAD)
+	
+	scoop_position.y -= SCOOP_GAP
+
+func show_minus_time_indicator(number: int) -> void:
+	pass #TODO
 
 func show_plus_combo_indicator(number: int) -> void:
 	%PlusCombo.text = "+ " + str(number)
 	%PlusCombo.visible = true
-	
-	scoop_position.y -= SCOOP_GAP
-
 
 func update_time_label() -> void:
 	%TimeLabel.text = "Time: " + str(ceili(timer.time_left))
