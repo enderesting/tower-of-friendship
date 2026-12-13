@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b40ncwplm0dm6"]
+
+[ext_resource type="PackedScene" uid="uid://dp7mw142chags" path="res://scenes/scoop/scoop_base.tscn" id="1_mr34o"]
+[ext_resource type="Texture2D" uid="uid://diac4uww1ajrd" path="res://assets/scoops/scoop_0003.png" id="2_88f0t"]
+[ext_resource type="Texture2D" uid="uid://c2352wfrs76xp" path="res://assets/scoops/scoop_decor_31.png" id="3_h355n"]
+[ext_resource type="Script" uid="uid://cwifrm6llpg1e" path="res://scenes/scoop/decor.gd" id="4_j4tmh"]
+[ext_resource type="Texture2D" uid="uid://dlvvyvuodukli" path="res://assets/scoops/scoop_decor_32.png" id="5_j4tmh"]
+[ext_resource type="Texture2D" uid="uid://px7cftnp0mok" path="res://assets/scoops/scoop_decor_30.png" id="6_p7orn"]
+[ext_resource type="Texture2D" uid="uid://dl8qvdr7le7d6" path="res://assets/scoops/scoop_decor_33.png" id="7_h355n"]
+
+[node name="Scoop" unique_id=363631041 instance=ExtResource("1_mr34o")]
+texture = ExtResource("2_88f0t")
+
+[node name="ScoopDecor03" type="TextureRect" parent="." index="0" unique_id=46647999]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15555556
+anchor_top = 0.2
+anchor_right = 0.41111112
+anchor_bottom = 0.42999992
+texture = ExtResource("3_h355n")
+expand_mode = 1
+script = ExtResource("4_j4tmh")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoopDecor05" type="TextureRect" parent="." index="1" unique_id=1583459814]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.24
+anchor_right = 0.85555553
+anchor_bottom = 0.47
+texture = ExtResource("5_j4tmh")
+expand_mode = 1
+script = ExtResource("4_j4tmh")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoopDecor04" type="TextureRect" parent="." index="2" unique_id=1975727530]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.25555557
+anchor_top = 0.11
+anchor_right = 0.22929293
+anchor_bottom = 0.51
+texture = ExtResource("6_p7orn")
+expand_mode = 1
+script = ExtResource("4_j4tmh")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoopDecor06" type="TextureRect" parent="." index="3" unique_id=1350096662]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_top = 0.2
+anchor_right = 1.2902801
+anchor_bottom = 0.6044812
+texture = ExtResource("7_h355n")
+expand_mode = 1
+script = ExtResource("4_j4tmh")
+metadata/_edit_use_anchors_ = true
