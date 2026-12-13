@@ -14,6 +14,7 @@ const INITIAL_TIME = 30
 const MESSAGE_TIME = 1
 const DEDUCTION = -5
 const TIME_DIFF = 500
+const COMBO_TIME = 0.5
 const SPECIAL_COMBO_BONUS = 5
 
 const INCORRECT = 0
@@ -53,9 +54,16 @@ var points = 0
 static var high_score = 0
 var charge_timers := {}
 
+var plus_combo_tween: Tween
+var minus_time_tween: Tween
+
 func _ready() -> void:
 	scoop_position = %Scoop1.position
 	%Scoop1.hide()
+	%MinusTime.hide()
+	%PlusCombo.hide()
+	%ComboTimerBar.hide()
+	%ComboTimerBar.max_value = COMBO_TIME
 
 	next_scoop_spr = next_scoop_container.get_children()
 	for spr in next_scoop_spr:
@@ -74,9 +82,7 @@ func _on_started():
 	player_count = player_manager.player_keys.size()
 	timer.timeout.connect(_on_countdown_finished)
 	timer.start(INITIAL_TIME)
-	
-	%MinusTimeTimer.timeout.connect(_hide_minus_time)
-	%PlusComboTimer.timeout.connect(_hide_plus_combo)
+	%ComboTimer.timeout.connect(_on_combo_timer_finished)
 	
 	%PointsLabel.text = "Points: " + str(int(points))
 	%HighScoreLabel.text = "High Score: " + str(int(high_score))
@@ -94,6 +100,7 @@ func _on_started():
 
 func _process(delta: float) -> void:
 	update_time_label()
+	update_combo_time_bar()
 	for player_id in charge_timers:
 		if charge_timers[player_id] < CHARGE_TIME:
 			charge_timers[player_id] += delta
@@ -137,18 +144,17 @@ func _unhandled_input(event: InputEvent) -> void:
 					combo += SPECIAL_COMBO_BONUS
 					%ComboLabel.text = "Combo:\n" + str(combo-1)
 					show_plus_combo_indicator(SPECIAL_COMBO_BONUS)
+					start_show_combo_timer()
 				else:
 					if last_scoop == CORRECT:
-						if time_diff < TIME_DIFF:
+						if %ComboTimer.time_left > 0:
 							combo += 1
 							show_plus_combo_indicator(1)
+							start_show_combo_timer()
 						else:
 							combo = 1
-							%PlusCombo.visible = false
+							start_show_combo_timer()
 						%ComboLabel.text = "Combo:\n" + str(combo-1)
-					
-					else:
-						%PlusCombo.visible = false
 						
 				#FIXME better formula???????
 				var multiplier = combo * player_count 
@@ -165,7 +171,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				last_scoop = INCORRECT
 				combo = 1
 				%ComboLabel.text = "Combo:\n" + str(combo-1)
-				%PlusCombo.visible = false
+				%ComboTimer.stop()
+				%ComboTimerBar.hide()
 				change_timer(DEDUCTION)
 				show_minus_time_indicator(DEDUCTION)
 				next_scoop_spr[0].shake()
@@ -223,18 +230,37 @@ func spawn_scoop(scoop_type, player_id) -> void:
 	scoop_position.y -= SCOOP_GAP
 
 func show_minus_time_indicator(number: int) -> void:
-	number *= -1
-	%MinusTime.text = "- " + str(number)
-	%MinusTime.visible = true
-	%MinusTimeTimer.start(MESSAGE_TIME)
+	minus_time_tween = animate_popup(%MinusTime, str(number), minus_time_tween)
 
 func show_plus_combo_indicator(number: int) -> void:
-	%PlusCombo.text = "+ " + str(number)
-	%PlusCombo.visible = true
-	%PlusComboTimer.start(MESSAGE_TIME)
+	plus_combo_tween = animate_popup(%PlusCombo, "+" + str(number), plus_combo_tween)
+
+func animate_popup(label: Label, message: String, old_tween: Tween) -> Tween:
+	if old_tween != null and old_tween.is_valid():
+		old_tween.kill()
+
+	label.text = message
+	label.modulate.a = 0.0
+	label.show()
+
+	var tween := create_tween()
+	tween.tween_interval(0.06)
+	tween.tween_property(label, "modulate:a", 1.0, 0.15)
+	tween.tween_interval(0.54)
+	tween.tween_property(label, "modulate:a", 0.0, 0.25)
+	tween.tween_callback(label.hide)
+	return tween
 
 func update_time_label() -> void:
 	%TimeLabel.text = "Time: " + str(ceili(timer.time_left))
+
+func update_combo_time_bar() -> void:
+	%ComboTimerBar.value = %ComboTimer.time_left
+
+func start_show_combo_timer() -> void:
+	%ComboTimer.start(COMBO_TIME)
+	update_combo_time_bar()
+	%ComboTimerBar.show()
 
 func change_timer(increment: int) -> void:
 	var remaining = timer.time_left + increment
@@ -246,14 +272,17 @@ func change_timer(increment: int) -> void:
 		timer.start(remaining)
 		update_time_label()
 
+func _on_combo_timer_finished() -> void:
+	%ComboTimerBar.hide()
+
 func _on_countdown_finished() -> void:
 	game_over()
 
-func _hide_minus_time() -> void:
-	%MinusTime.visible = false
-	
-func _hide_plus_combo() -> void:
-	%PlusCombo.visible = false
+#func _hide_minus_time() -> void:
+	#%MinusTime.visible = false
+	#
+#func _hide_plus_combo() -> void:
+	#%PlusCombo.visible = false
 	
 func game_over() -> void:
 	if is_game_over:
