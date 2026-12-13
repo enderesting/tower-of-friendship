@@ -10,6 +10,7 @@ const SCOOP_GAP = 128
 
 #TODO difficulty levels?
 const INITIAL_TIME = 30
+const MESSAGE_TIME = 1
 const DEDUCTION = -5
 const TIME_DIFF = 500
 const SPECIAL_COMBO_BONUS = 5
@@ -71,6 +72,10 @@ func _on_started():
 	player_count = player_manager.player_keys.size()
 	timer.timeout.connect(_on_countdown_finished)
 	timer.start(INITIAL_TIME)
+	
+	%MinusTimeTimer.timeout.connect(_hide_minus_time)
+	%PlusComboTimer.timeout.connect(_hide_plus_combo)
+	
 	%PointsLabel.text = "Points: " + str(int(points))
 	%HighScoreLabel.text = "High Score: " + str(int(high_score))
 	%ComboLabel.text = "Combo:\n" + str(combo-1)
@@ -99,6 +104,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var player_id = player_manager.key_to_player_id.get(event.keycode, null)
 		if player_id == null:
 			return
+			
+		%MinusTime.visible = false
 
 		if event.pressed:
 			charge_timers[player_id] = 0.0
@@ -124,7 +131,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				if is_special:
 					combo += SPECIAL_COMBO_BONUS
 					%ComboLabel.text = "Combo:\n" + str(combo-1)
-					show_plus_combo_indicator(5)
+					show_plus_combo_indicator(SPECIAL_COMBO_BONUS)
 				else:
 					if last_scoop == CORRECT:
 						if time_diff < TIME_DIFF:
@@ -154,6 +161,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				%ComboLabel.text = "Combo:\n" + str(combo-1)
 				%PlusCombo.visible = false
 				change_timer(DEDUCTION)
+				show_minus_time_indicator(DEDUCTION)
 				next_scoop_spr[0].shake()
 				next_scoop_spr[0].spin()
 			
@@ -207,11 +215,15 @@ func spawn_scoop(scoop_type, player_id) -> void:
 	scoop_position.y -= SCOOP_GAP
 
 func show_minus_time_indicator(number: int) -> void:
-	pass #TODO
+	number *= -1
+	%MinusTime.text = "- " + str(number)
+	%MinusTime.visible = true
+	%MinusTimeTimer.start(MESSAGE_TIME)
 
 func show_plus_combo_indicator(number: int) -> void:
 	%PlusCombo.text = "+ " + str(number)
 	%PlusCombo.visible = true
+	%PlusComboTimer.start(MESSAGE_TIME)
 
 func update_time_label() -> void:
 	%TimeLabel.text = "Time: " + str(ceili(timer.time_left))
@@ -228,6 +240,12 @@ func change_timer(increment: int) -> void:
 
 func _on_countdown_finished() -> void:
 	game_over()
+
+func _hide_minus_time() -> void:
+	%MinusTime.visible = false
+	
+func _hide_plus_combo() -> void:
+	%PlusCombo.visible = false
 	
 func game_over() -> void:
 	if is_game_over:
