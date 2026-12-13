@@ -1,6 +1,7 @@
 extends Node
 
 @export var next_scoop_scene := preload("res://scenes/scoop/next_scoop.tscn")
+@export var bugs: AnimatedSprite2D
 
 #var lives = 3
 
@@ -153,6 +154,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				
 				last_scoop_timestamp = Time.get_ticks_msec()
 				last_scoop = CORRECT
+				bugs.frame = (bugs.frame+1) % 3 
 			else:
 				wrong_scoop_stream.play()
 				
