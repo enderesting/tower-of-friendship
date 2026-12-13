@@ -12,7 +12,15 @@
 [ext_resource type="FontFile" uid="uid://qhk7kib7xyi1" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="6_gh441"]
 [ext_resource type="Script" uid="uid://qepy4i3aw53v" path="res://scenes/start_screen/player_manager.gd" id="6_pa1on"]
 [ext_resource type="PackedScene" uid="uid://c5vlrw8jyyhxq" path="res://scenes/scoop/next_scoop.tscn" id="8_bhb63"]
+[ext_resource type="PackedScene" uid="uid://do86jtmjj4qym" path="res://scenes/scoop/scoop_02.tscn" id="11_2eo0c"]
 [ext_resource type="AudioStream" uid="uid://cfp04gd0rw70v" path="res://assets/PlayerJoinSound.mp3" id="11_bhb63"]
+[ext_resource type="PackedScene" uid="uid://b40ncwplm0dm6" path="res://scenes/scoop/scoop_03.tscn" id="12_pimn4"]
+[ext_resource type="PackedScene" uid="uid://b65a2vh5g3did" path="res://scenes/scoop/scoop_04.tscn" id="13_moho6"]
+[ext_resource type="PackedScene" uid="uid://dntd5evrgppml" path="res://scenes/scoop/scoop_05.tscn" id="14_moho6"]
+[ext_resource type="PackedScene" uid="uid://dvjw3744rri6v" path="res://scenes/scoop/scoop_06.tscn" id="15_uqtxl"]
+[ext_resource type="PackedScene" uid="uid://c2m1lay81ftat" path="res://scenes/scoop/scoop_07.tscn" id="16_kq854"]
+[ext_resource type="PackedScene" uid="uid://b3uykknwgwfox" path="res://scenes/scoop/scoop_08.tscn" id="17_4haps"]
+[ext_resource type="PackedScene" uid="uid://dvujp1i4ikf" path="res://scenes/scoop/scoop_09.tscn" id="18_7cr05"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_elju3"]
 shader = ExtResource("3_lb4ud")
@@ -66,7 +74,7 @@ grow_vertical = 2
 color = Color(1, 1, 0.60784316, 1)
 
 [node name="Line2D" type="Line2D" parent="ColorRect" unique_id=1266058685]
-points = PackedVector2Array(952, 6472, 960, 0)
+points = PackedVector2Array(952, 6472, 960, -24)
 width = 2000.0
 gradient = SubResource("Gradient_lb4ud")
 
@@ -214,7 +222,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("6_elju3")
 script = ExtResource("6_pa1on")
-scoop_scenes = Array[PackedScene]([ExtResource("3_i6m2i"), ExtResource("4_td3fc")])
+scoop_scenes = Array[PackedScene]([ExtResource("3_i6m2i"), ExtResource("4_td3fc"), ExtResource("11_2eo0c"), ExtResource("12_pimn4"), ExtResource("13_moho6"), ExtResource("14_moho6"), ExtResource("15_uqtxl"), ExtResource("16_kq854"), ExtResource("17_4haps"), ExtResource("18_7cr05")])
 
 [node name="PlayerJoinStream" type="AudioStreamPlayer" parent="CanvasLayer/Control/StartScreen" unique_id=1300805092]
 unique_name_in_owner = true
