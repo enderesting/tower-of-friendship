@@ -104,6 +104,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				points = max(new_points, points+1)
 			else:
 				points = ceil(points + log(player_count)*combo)
+				combo = 1
 				
 			%PointsLabel.text = "Points: " + str(int(points))
 			last_scoop_timestamp = Time.get_ticks_msec()

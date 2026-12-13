@@ -404,8 +404,7 @@ unique_name_in_owner = true
 [node name="ScoopLandStream" type="AudioStreamPlayer" parent="." unique_id=1421370754]
 unique_name_in_owner = true
 
-[connection signal="finished" from="GameOverStream" to="." method="_on_game_over_stream_finished"]
-
 [connection signal="pressed" from="Gameover/VBoxContainer/Try Again" to="." method="_on_try_again_pressed"]
 [connection signal="pressed" from="Gameover/VBoxContainer/Back to Lobby" to="." method="_on_back_to_lobby_pressed"]
 [connection signal="pressed" from="Gameover/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
+[connection signal="finished" from="GameOverStream" to="." method="_on_game_over_stream_finished"]
