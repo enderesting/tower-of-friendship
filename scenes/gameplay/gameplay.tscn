@@ -441,6 +441,7 @@ scoop_scenes = Array[PackedScene]([ExtResource("3_i6m2i"), ExtResource("4_td3fc"
 [node name="PlayerJoinStream" type="AudioStreamPlayer" parent="CanvasLayer/Control/StartScreen" unique_id=1300805092]
 unique_name_in_owner = true
 stream = ExtResource("11_bhb63")
+volume_db = -20.0
 max_polyphony = 5
 
 [node name="Prompt" type="Label" parent="CanvasLayer/Control/StartScreen" unique_id=684486282]

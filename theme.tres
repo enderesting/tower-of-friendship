@@ -4,4 +4,5 @@
 
 [resource]
 default_font = ExtResource("1_e1x85")
-Label/constants/outline_size = 4
+Label/colors/font_outline_color = Color(0.27304658, 0.3258666, 0.7549146, 1)
+Label/constants/outline_size = 30
