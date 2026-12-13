@@ -293,6 +293,7 @@ func game_over() -> void:
 	%GOPoints.text = "Points: " + str(int(points))
 	%GOHighScore.text = "High Score: " + str(int(high_score))
 	%Gameover.visible = true
+	is_game_over = true
 
 func _on_game_over_stream_finished() -> void:
 	get_tree().paused = true
