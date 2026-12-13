@@ -171,7 +171,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("6_elju3")
 script = ExtResource("1_0w2j2")
-bugs = NodePath("Bugs")
+bugs = NodePath("Parallax2D/Bugs")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1227386222]
 material = SubResource("ShaderMaterial_2aaaq")
@@ -200,12 +200,18 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.68235296, 0.7921569, 0.85882354, 1)
 
-[node name="Bugs" type="AnimatedSprite2D" parent="." unique_id=1042728923]
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1036704175]
+scroll_scale = Vector2(0.8, 0.8)
+
+[node name="Bugs" type="AnimatedSprite2D" parent="Parallax2D" unique_id=1042728923]
 position = Vector2(1296, 649)
 scale = Vector2(1.285, 1.285)
 sprite_frames = SubResource("SpriteFrames_hr8qf")
 
-[node name="Table" type="Sprite2D" parent="." unique_id=1485644601]
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=819584395]
+scroll_scale = Vector2(0.9, 0.9)
+
+[node name="Table" type="Sprite2D" parent="Parallax2D2" unique_id=1485644601]
 position = Vector2(956.985, 484)
 scale = Vector2(1.0552083, 1.1305555)
 texture = ExtResource("23_sxh0i")
