@@ -165,7 +165,7 @@ texture = ExtResource("2_gh441")
 [node name="SpeechBubble" type="AnimatedSprite2D" parent="." unique_id=461872007]
 unique_name_in_owner = true
 clip_children = 2
-position = Vector2(1274, 776)
+position = Vector2(1274, 347.13)
 scale = Vector2(0.7, 0.7)
 sprite_frames = SubResource("SpriteFrames_lsvd2")
 autoplay = "default"
@@ -357,34 +357,34 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Marker0" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1969742151]
-position = Vector2(234, 370)
+position = Vector2(282, 426)
 
 [node name="Marker1" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1740251475]
-position = Vector2(426, 562)
+position = Vector2(293, 614)
 
 [node name="Marker2" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1337465638]
-position = Vector2(314, 826)
+position = Vector2(297, 824)
 
 [node name="Marker3" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=202373203]
-position = Vector2(666, 362)
+position = Vector2(607, 428)
 
 [node name="Marker4" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1290724492]
-position = Vector2(637, 800)
+position = Vector2(616, 829)
 
 [node name="Marker5" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=993389669]
-position = Vector2(1186, 354)
+position = Vector2(609, 621)
 
 [node name="Marker6" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=77578765]
-position = Vector2(1626, 298)
+position = Vector2(1612, 452)
 
 [node name="Marker7" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1735665068]
-position = Vector2(1576, 512)
+position = Vector2(1618, 604)
 
 [node name="Marker8" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=1742275118]
-position = Vector2(1264, 640)
+position = Vector2(1617, 770)
 
 [node name="Marker9" type="Marker2D" parent="CanvasLayer/Control/BadgePositions" unique_id=410040686]
-position = Vector2(1712, 784)
+position = Vector2(1616, 895)
 
 [node name="Gameover" type="CanvasLayer" parent="." unique_id=1704436277]
 unique_name_in_owner = true

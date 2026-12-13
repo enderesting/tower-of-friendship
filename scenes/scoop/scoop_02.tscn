@@ -45,3 +45,5 @@ offset_right = 6.999996
 texture = ExtResource("5_fxqmh")
 expand_mode = 1
 script = ExtResource("4_6a2q5")
+var_position = Vector2(5, 5)
+var_rotation_degrees = 5

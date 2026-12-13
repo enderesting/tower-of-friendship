@@ -21,6 +21,7 @@ anchor_bottom = 0.4
 texture = ExtResource("3_3amxo")
 expand_mode = 1
 script = ExtResource("4_fanq3")
+var_position = Vector2(5, 5)
 metadata/_edit_use_anchors_ = true
 
 [node name="ScoopDecor05" type="TextureRect" parent="." index="1" unique_id=1583459814]
@@ -33,6 +34,7 @@ anchor_bottom = 0.5
 texture = ExtResource("3_3amxo")
 expand_mode = 1
 script = ExtResource("4_fanq3")
+var_position = Vector2(5, 5)
 metadata/_edit_use_anchors_ = true
 
 [node name="ScoopDecor07" type="TextureRect" parent="." index="2" unique_id=1794735510]
@@ -45,6 +47,8 @@ anchor_bottom = 0.66
 texture = ExtResource("5_17n0w")
 expand_mode = 1
 script = ExtResource("4_fanq3")
+var_position = Vector2(5, 5)
+var_rotation_degrees = 10
 metadata/_edit_use_anchors_ = true
 
 [node name="ScoopDecor04" type="TextureRect" parent="." index="3" unique_id=1975727530]
@@ -57,6 +61,8 @@ anchor_bottom = 0.29000008
 texture = ExtResource("6_3amxo")
 expand_mode = 1
 script = ExtResource("4_fanq3")
+var_position = Vector2(0, 0)
+var_rotation_degrees = 5
 metadata/_edit_use_anchors_ = true
 
 [node name="ScoopDecor06" type="TextureRect" parent="." index="4" unique_id=1350096662]
@@ -71,4 +77,6 @@ rotation = 6.2831855
 texture = ExtResource("7_17n0w")
 expand_mode = 1
 script = ExtResource("4_fanq3")
+var_position = Vector2(0, 0)
+var_rotation_degrees = 5
 metadata/_edit_use_anchors_ = true

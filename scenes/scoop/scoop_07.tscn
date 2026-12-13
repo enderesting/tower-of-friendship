@@ -11,7 +11,40 @@
 [node name="Scoop" unique_id=363631041 instance=ExtResource("1_01gmk")]
 texture = ExtResource("2_01gmk")
 
-[node name="ScoopDecor03" type="TextureRect" parent="." index="0" unique_id=46647999]
+[node name="ScoopDecor06" type="TextureRect" parent="." index="0" unique_id=2109158986]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = -0.27999997
+anchor_right = 0.43333334
+anchor_bottom = 0.23000003
+texture = ExtResource("6_swsxu")
+expand_mode = 1
+script = ExtResource("4_lfxb3")
+var_position = Vector2(0, 0)
+var_rotation_degrees = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoopDecor07" type="TextureRect" parent="." index="1" unique_id=2125482679]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6333334
+anchor_top = -0.32000005
+anchor_right = 0.8554394
+anchor_bottom = 0.24951255
+offset_right = 5.6250305
+offset_bottom = -2.2985268
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.100718096
+texture = ExtResource("7_lfxb3")
+expand_mode = 1
+script = ExtResource("4_lfxb3")
+var_position = Vector2(0, 0)
+var_rotation_degrees = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoopDecor03" type="TextureRect" parent="." index="2" unique_id=46647999]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.22222222
@@ -21,9 +54,10 @@ anchor_bottom = 0.38
 texture = ExtResource("3_swsxu")
 expand_mode = 1
 script = ExtResource("4_lfxb3")
+var_position = Vector2(5, 5)
 metadata/_edit_use_anchors_ = true
 
-[node name="ScoopDecor05" type="TextureRect" parent="." index="1" unique_id=1583459814]
+[node name="ScoopDecor05" type="TextureRect" parent="." index="3" unique_id=1583459814]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.62222224
@@ -33,52 +67,19 @@ anchor_bottom = 0.35
 texture = ExtResource("3_swsxu")
 expand_mode = 1
 script = ExtResource("4_lfxb3")
+var_position = Vector2(5, 5)
 metadata/_edit_use_anchors_ = true
 
-[node name="ScoopDecor04" type="TextureRect" parent="." index="2" unique_id=1975727530]
+[node name="ScoopDecor04" type="TextureRect" parent="." index="4" unique_id=1975727530]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.37777779
 anchor_top = 0.43999997
-anchor_right = 0.62222207
-anchor_bottom = 0.61999995
-offset_right = -12.9090805
-offset_bottom = -10.561985
-scale = Vector2(2.42, 2.42)
+anchor_right = 0.6111111
+anchor_bottom = 0.59
 texture = ExtResource("5_u2uc3")
 expand_mode = 1
 script = ExtResource("4_lfxb3")
-metadata/_edit_use_anchors_ = true
-
-[node name="ScoopDecor06" type="TextureRect" parent="." index="3" unique_id=2109158986]
-z_index = -1
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.1
-anchor_top = -0.29
-anchor_right = 0.41111112
-anchor_bottom = 0.23
-offset_right = -16.429752
-offset_bottom = -30.512398
-scale = Vector2(2.42, 2.42)
-texture = ExtResource("6_swsxu")
-expand_mode = 1
-script = ExtResource("4_lfxb3")
-metadata/_edit_use_anchors_ = true
-
-[node name="ScoopDecor07" type="TextureRect" parent="." index="4" unique_id=2125482679]
-z_index = -1
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.62222224
-anchor_top = -0.34000003
-anchor_right = 0.8581388
-anchor_bottom = 0.24430984
-offset_right = -10.075462
-offset_bottom = -35.290497
-rotation = 0.100718096
-scale = Vector2(2.42, 2.42)
-texture = ExtResource("7_lfxb3")
-expand_mode = 1
-script = ExtResource("4_lfxb3")
+var_position = Vector2(5, 5)
+var_rotation_degrees = 5
 metadata/_edit_use_anchors_ = true
