@@ -73,6 +73,7 @@ func _on_started():
 	timer.start(INITIAL_TIME)
 	%PointsLabel.text = "Points: " + str(int(points))
 	%HighScoreLabel.text = "High Score: " + str(int(high_score))
+	%ComboLabel.text = "Combo:\n" + str(combo-1)
 	update_time_label()
 	
 	## next scoop logic
@@ -118,24 +119,29 @@ func _unhandled_input(event: InputEvent) -> void:
 				next_player_ids.pop_front()
 				next_player_ids.append(sample_next_player())
 				bring_next_scoop_colors()
-
-				if last_scoop == CORRECT:
-					var time_diff = Time.get_ticks_msec() - last_scoop_timestamp
-					if is_special:
-						combo += SPECIAL_COMBO_BONUS
-					elif time_diff < TIME_DIFF:
-						combo += 1
-					else:
-						combo = 1
-					%ComboLabel.text = "Combo:\n" + str(combo)
-					
-					#FIXME better formula???????
-					var multiplier = combo * player_count 
-					var new_points = (points + multiplier) - int((points + multiplier))%5
-					points = max(new_points, points+5)
+				
+				var time_diff = Time.get_ticks_msec() - last_scoop_timestamp
+				if is_special:
+					combo += SPECIAL_COMBO_BONUS
+					%ComboLabel.text = "Combo:\n" + str(combo-1)
+					show_plus_combo_indicator(5)
 				else:
-					points = ceil(points + log(player_count)*combo)
+					if last_scoop == CORRECT:
+						if time_diff < TIME_DIFF:
+							combo += 1
+							show_plus_combo_indicator(1)
+						else:
+							combo = 1
+							%PlusCombo.visible = false
+						%ComboLabel.text = "Combo:\n" + str(combo-1)
 					
+					else:
+						%PlusCombo.visible = false
+						
+				#FIXME better formula???????
+				var multiplier = combo * player_count 
+				var new_points = (points + multiplier) - int((points + multiplier))%5
+				points = max(new_points, points+5)
 				%PointsLabel.text = "Points: " + str(int(points))
 				
 				last_scoop_timestamp = Time.get_ticks_msec()
@@ -145,7 +151,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				
 				last_scoop = INCORRECT
 				combo = 1
-				%ComboLabel.text = "Combo:\n" + str(combo)
+				%ComboLabel.text = "Combo:\n" + str(combo-1)
+				%PlusCombo.visible = false
 				change_timer(DEDUCTION)
 				next_scoop_spr[0].shake()
 				next_scoop_spr[0].spin()
@@ -199,6 +206,10 @@ func spawn_scoop(scoop_type, player_id) -> void:
 	camera_tween.tween_property(camera, "position:y", camera_y, 1.0).set_trans(Tween.TRANS_QUAD)
 	camera_tween.parallel().tween_property(speech_bubble, "position:y", min(speech_bubble_default_y, camera_y + 400), 1.0).set_trans(Tween.TRANS_QUAD)
 
+func show_plus_combo_indicator(number: int) -> void:
+	%PlusCombo.text = "+ " + str(number)
+	%PlusCombo.visible = true
+	
 
 func update_time_label() -> void:
 	%TimeLabel.text = "Time: " + str(ceili(timer.time_left))
