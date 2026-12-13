@@ -14,8 +14,8 @@ const INITIAL_TIME = 30
 const MESSAGE_TIME = 1
 const DEDUCTION = -5
 const TIME_DIFF = 500
-const COMBO_TIME = 0.5
-const SPECIAL_COMBO_BONUS = 5
+const COMBO_TIME = 1
+const SPECIAL_COMBO_BONUS = 30
 
 const INCORRECT = 0
 const CORRECT = 1
