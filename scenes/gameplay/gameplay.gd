@@ -199,9 +199,7 @@ func spawn_scoop(scoop_type, player_id) -> void:
 	y_tween.tween_property(scoop, "position:y", scoop_position.y, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	y_tween.tween_callback(scoop_land_stream.play)
 	
-	scoop_position.y -= SCOOP_GAP
-
-	var camera_y = min(scoop_position.y, camera_default_y)
+	var camera_y = min(scoop_position.y + 300, camera_default_y)
 	var camera_tween = create_tween()
 	camera_tween.tween_property(camera, "position:y", camera_y, 1.0).set_trans(Tween.TRANS_QUAD)
 	camera_tween.parallel().tween_property(speech_bubble, "position:y", min(speech_bubble_default_y, camera_y + 400), 1.0).set_trans(Tween.TRANS_QUAD)
@@ -210,6 +208,8 @@ func show_plus_combo_indicator(number: int) -> void:
 	%PlusCombo.text = "+ " + str(number)
 	%PlusCombo.visible = true
 	
+	scoop_position.y -= SCOOP_GAP
+
 
 func update_time_label() -> void:
 	%TimeLabel.text = "Time: " + str(ceili(timer.time_left))
