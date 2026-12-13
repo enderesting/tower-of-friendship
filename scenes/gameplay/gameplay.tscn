@@ -3,13 +3,14 @@
 [ext_resource type="Script" uid="uid://dmgpltd30sqyj" path="res://scenes/gameplay/gameplay.gd" id="1_0w2j2"]
 [ext_resource type="Texture2D" uid="uid://bv6g0fvixio0f" path="res://assets/temp-scoop.png" id="2_gh441"]
 [ext_resource type="Shader" uid="uid://bejodscrtrh6d" path="res://scenes/gameplay/background.gdshader" id="3_lb4ud"]
-[ext_resource type="Texture2D" uid="uid://dn3luqmg4k6jj" path="res://temp_assets/cone.svg" id="3_pa1on"]
 [ext_resource type="Texture2D" uid="uid://ceiswobw7c8lj" path="res://temp_assets/speech-bubble-148487_640-704927093.png" id="4_elju3"]
+[ext_resource type="Texture2D" uid="uid://cq5qc313sqyx7" path="res://assets/cone.png" id="5_bhb63"]
 [ext_resource type="Texture2D" uid="uid://bdm5r1qhv6mbf" path="res://temp_assets/bugs_heaven.jpg" id="6_bhb63"]
 [ext_resource type="Theme" uid="uid://drpuwefvd75t5" path="res://theme.tres" id="6_elju3"]
 [ext_resource type="FontFile" uid="uid://qhk7kib7xyi1" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="6_gh441"]
 [ext_resource type="Script" uid="uid://qepy4i3aw53v" path="res://scenes/start_screen/player_manager.gd" id="6_pa1on"]
 [ext_resource type="PackedScene" uid="uid://c5vlrw8jyyhxq" path="res://scenes/scoop/next_scoop.tscn" id="8_bhb63"]
+[ext_resource type="AudioStream" uid="uid://cfp04gd0rw70v" path="res://assets/PlayerJoinSound.mp3" id="11_bhb63"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_elju3"]
 shader = ExtResource("3_lb4ud")
@@ -76,21 +77,46 @@ anchor_bottom = 1.0
 offset_top = -128.0
 grow_horizontal = 2
 grow_vertical = 0
-color = Color(0.61960787, 1, 1, 1)
+color = Color(0.8955029, 0.9999998, 0.93967146, 1)
 
-[node name="Cone2" type="Sprite2D" parent="." unique_id=1450638140]
-position = Vector2(956.50006, 879.99994)
-scale = Vector2(2.78125, 2.234375)
-texture = ExtResource("3_pa1on")
+[node name="Cone" type="Sprite2D" parent="." unique_id=543766236]
+position = Vector2(960, 848)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_bhb63")
 
 [node name="Scoop1" type="TextureRect" parent="." unique_id=1848376524]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 912.0
-offset_top = 776.0
-offset_right = 1260.0
-offset_bottom = 1132.0
-scale = Vector2(0.25, 0.25)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -80.0
+offset_right = 125.0
+offset_bottom = 175.74713
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_gh441")
+expand_mode = 1
+
+[node name="player_scoop" type="TextureRect" parent="." unique_id=668319247]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -353.0
+offset_top = -250.0
+offset_right = -5.0
+offset_bottom = 106.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_gh441")
 
 [node name="SpeechBubble" type="Sprite2D" parent="." unique_id=1630559450]
@@ -139,12 +165,18 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("6_elju3")
 
-[node name="Time" type="Label" parent="CanvasLayer/Control" unique_id=1616474140]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Timer" type="Timer" parent="CanvasLayer/Control" unique_id=235246284]
+unique_name_in_owner = true
 
-[node name="Timer" type="Timer" parent="CanvasLayer/Control/Time" unique_id=235246284]
+[node name="TimeLabel" type="Label" parent="CanvasLayer/Control/Timer" unique_id=1616474140]
+unique_name_in_owner = true
+offset_left = 40.0
+offset_top = 24.0
+offset_right = 294.0
+offset_bottom = 164.0
+theme = ExtResource("6_elju3")
+theme_override_font_sizes/font_size = 96
+text = "Time:"
 
 [node name="Points" type="Label" parent="CanvasLayer/Control" unique_id=1887595618]
 layout_mode = 0
@@ -153,6 +185,7 @@ offset_bottom = 23.0
 
 [node name="Lives" type="Label" parent="CanvasLayer/Control" unique_id=1775537441]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_left = 40.0
 offset_top = 16.0
@@ -173,6 +206,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("6_elju3")
 script = ExtResource("6_pa1on")
+
+[node name="PlayerJoinStream" type="AudioStreamPlayer" parent="CanvasLayer/Control/StartScreen" unique_id=1300805092]
+unique_name_in_owner = true
+stream = ExtResource("11_bhb63")
+max_polyphony = 5
 
 [node name="Prompt" type="Label" parent="CanvasLayer/Control/StartScreen" unique_id=684486282]
 layout_mode = 1
@@ -280,8 +318,8 @@ visible = false
 script = SubResource("GDScript_7jktm")
 
 [node name="bugs_heaven" type="Sprite2D" parent="Gameover" unique_id=761101701]
-position = Vector2(963.50006, 546.55005)
-scale = Vector2(1.0954005, 0.537414)
+position = Vector2(963.50006, 283.50006)
+scale = Vector2(1.0954005, 0.7831859)
 texture = ExtResource("6_bhb63")
 
 [node name="ColorRect" type="ColorRect" parent="Gameover" unique_id=1400017817]
@@ -316,21 +354,48 @@ text = "Game Over"
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Button" type="Button" parent="Gameover/VBoxContainer" unique_id=527783950]
+[node name="Try Again" type="Button" parent="Gameover/VBoxContainer" unique_id=527783950]
 custom_minimum_size = Vector2(250, 100)
+custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("6_elju3")
+theme_override_font_sizes/font_size = 25
 text = "Try Again
 "
 
-[node name="Button2" type="Button" parent="Gameover/VBoxContainer" unique_id=1153675922]
+[node name="Back to Lobby" type="Button" parent="Gameover/VBoxContainer" unique_id=1153675922]
 custom_minimum_size = Vector2(250, 100)
+custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("6_elju3")
+theme_override_font_sizes/font_size = 25
 text = "Back to Lobby"
 
-[node name="Button3" type="Button" parent="Gameover/VBoxContainer" unique_id=131033068]
+[node name="Exit" type="Button" parent="Gameover/VBoxContainer" unique_id=131033068]
 custom_minimum_size = Vector2(250, 100)
+custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("6_elju3")
+theme_override_font_sizes/font_size = 25
 text = "Exit"
+
+[node name="WrongScoopStream" type="AudioStreamPlayer" parent="." unique_id=287486905]
+unique_name_in_owner = true
+
+[node name="ScoopThrowStream" type="AudioStreamPlayer" parent="." unique_id=1827546130]
+unique_name_in_owner = true
+max_polyphony = 3
+
+[node name="GameOverStream" type="AudioStreamPlayer" parent="." unique_id=304959545]
+unique_name_in_owner = true
+
+[node name="GameStartStream" type="AudioStreamPlayer" parent="." unique_id=663206134]
+unique_name_in_owner = true
+
+[node name="ScoopLandStream" type="AudioStreamPlayer" parent="." unique_id=1421370754]
+unique_name_in_owner = true
+
+[connection signal="finished" from="GameOverStream" to="." method="_on_game_over_stream_finished"]

@@ -36,6 +36,7 @@ var start_reset_tween: Tween
 @onready var badge_positions_container := %BadgePositions
 @onready var count_label := %CountLabel
 @onready var start_bar := %StartBar
+@onready var player_join_stream := %PlayerJoinStream
 
 var badge_positions := []
 
@@ -108,7 +109,7 @@ func start_game():
 
 	for keycode in player_badges:
 		set_player_armed(keycode, false)
-
+	
 	game_started.emit()
 
 
@@ -127,6 +128,8 @@ func add_player(keycode):
 	player_keys.append(keycode)
 	set_player_armed(keycode, true)
 
+	player_join_stream.pitch_scale = 1.0 + player_id * 0.05
+	player_join_stream.play()
 	refresh_count_label()
 
 
