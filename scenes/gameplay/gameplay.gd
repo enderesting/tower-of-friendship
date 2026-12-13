@@ -111,8 +111,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		var player_id = player_manager.key_to_player_id.get(event.keycode, null)
 		if player_id == null:
 			return
-			
-		%MinusTime.visible = false
 
 		if event.pressed:
 			charge_timers[player_id] = 0.0
