@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://82c40kq653ny"]
+
+[ext_resource type="PackedScene" uid="uid://dp7mw142chags" path="res://scenes/scoop/scoop_base.tscn" id="1_1snia"]
+[ext_resource type="Texture2D" uid="uid://dorxvog8lnrbi" path="res://assets/scoops/scoop_decor_00.png" id="2_3k8cn"]
+[ext_resource type="Script" uid="uid://cwifrm6llpg1e" path="res://scenes/scoop/decor.gd" id="2_wq650"]
+[ext_resource type="Texture2D" uid="uid://8cmxaxj4er8u" path="res://assets/scoops/scoop_decor_01.png" id="4_4ecmf"]
+
+[node name="Scoop" unique_id=363631041 instance=ExtResource("1_1snia")]
+
+[node name="ScoopDecor00" type="Sprite2D" parent="." index="0" unique_id=626497935]
+position = Vector2(16, 24)
+scale = Vector2(0.16322488, 0.16322488)
+texture = ExtResource("2_3k8cn")
+script = ExtResource("2_wq650")
+
+[node name="ScoopDecor01" type="Sprite2D" parent="." index="1" unique_id=1987871731]
+position = Vector2(52, 40.000004)
+scale = Vector2(0.19451061, 0.19451061)
+texture = ExtResource("4_4ecmf")
+script = ExtResource("2_wq650")

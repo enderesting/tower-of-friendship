@@ -1,6 +1,26 @@
 extends Control
 
-@onready var texture := $TextureRect
+@onready var scoop: Node
+
+var player_id: int = -1
+
+func _ready() -> void:
+	if player_id >= 0:
+		spawn_scoop()
+
+	resized.connect(_on_resized)
+
+
+func spawn_scoop():
+	var scoop_scene = PlayerManager.instance.scoop_scenes[player_id]
+	scoop = scoop_scene.instantiate()
+	add_child(scoop)
+	_on_resized()
+
+
+func _on_resized():
+	scoop.scale = size / scoop.size
+
 
 func spin():
 	pivot_offset = size / 2
@@ -14,6 +34,6 @@ func spin():
 func shake():
 	var tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	for _i in 3:
-		tween.tween_property(texture, "position:x", -12, 0.04)
-		tween.tween_property(texture, "position:x", 12, 0.04)
+		tween.tween_property(scoop, "position:x", -12, 0.04)
+		tween.tween_property(scoop, "position:x", 12, 0.04)
 

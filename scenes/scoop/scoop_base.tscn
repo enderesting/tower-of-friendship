@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dp7mw142chags"]
+
+[ext_resource type="Texture2D" uid="uid://dr8tcd4qyb20t" path="res://assets/scoops/scoop_0000.png" id="1_eip8n"]
+[ext_resource type="Script" uid="uid://ch7bq6jxjfddk" path="res://scenes/scoop/scoop.gd" id="2_3x66t"]
+
+[node name="Scoop" type="TextureRect" unique_id=1364781857]
+offset_right = 90.0
+offset_bottom = 100.0
+texture = ExtResource("1_eip8n")
+expand_mode = 1
+script = ExtResource("2_3x66t")

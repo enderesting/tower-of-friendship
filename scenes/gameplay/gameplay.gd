@@ -1,11 +1,11 @@
 extends Node
 
-@export var scoop_scene := preload("res://scenes/scoop/scoop.tscn")
 @export var next_scoop_scene := preload("res://scenes/scoop/next_scoop.tscn")
 
 #var lives = 3
 
 const NEXT_SCOOPS = 3
+const CHARGE_TIME = 1
 
 #TODO difficulty levels?
 const INITIAL_TIME = 30
@@ -32,15 +32,17 @@ var next_scoop_spr
 @onready var scoop_land_stream = %ScoopLandStream
 @onready var timer = %Timer
 
-var next_scoop_spr_scales := []
+var next_scoop_spr_sizes := []
 var next_scoop_spr_positions := []
 
 var last_scoop = INCORRECT
 var last_scoop_timestamp = -1
+
 var combo = 1.0
 var player_count = 0.0
 var points = 0.0
 var high_score = 0
+var charge_timers := {}
 
 func _ready() -> void:
 	scoop_position = %Scoop1.position
@@ -48,13 +50,15 @@ func _ready() -> void:
 
 	next_scoop_spr = next_scoop_container.get_children()
 	for spr in next_scoop_spr:
-		next_scoop_spr_scales.append(spr.size)
+		next_scoop_spr_sizes.append(spr.size)
 		next_scoop_spr_positions.append(spr.position)
 	
 	player_manager.game_started.connect(_on_started)
 
+
 func sample_next_player():
 	return randi_range(0, player_manager.player_count() - 1)
+
 
 func _on_started():
 	game_start_stream.play()
@@ -69,61 +73,72 @@ func _on_started():
 
 	for i in range(NEXT_SCOOPS):
 		var scoop_player_id = next_player_ids[i]
-		next_scoop_spr[i].modulate = player_manager.player_colors[scoop_player_id]
+		next_scoop_spr[i].player_id = scoop_player_id
+		next_scoop_spr[i].spawn_scoop()
+
 
 func _process(delta: float) -> void:
 	update_time_label()
+	for player_id in charge_timers:
+		charge_timers[player_id] += delta
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not player_manager.started:
 		return
 
-	if event is InputEventKey and event.pressed and not event.echo:
-		if not event.keycode in player_manager.player_keys:
+	if event is InputEventKey and not event.echo:
+		var player_id = player_manager.key_to_player_id.get(event.keycode, null)
+		if player_id == null:
 			return
 
-		var player_id = player_manager.player_keys.find(event.keycode)
-		spawn_scoop(Scoop.Type.NORMAL, player_id)
-		scoop_throw_stream.play()
-		
-		
-		
-		if event.keycode == player_manager.player_keys[next_player_ids[0]]:
-			next_player_ids.pop_front()
-			next_player_ids.append(sample_next_player())
-			#TODO implement SPECIAL scoop (holding down key)
-			bring_next_scoop_colors()
-			
-			if last_scoop == CORRECT:
-				var time_diff = Time.get_ticks_msec() - last_scoop_timestamp
-				if time_diff < 500:
-					combo += 1
-				#FIXME better formula???????
-				var multiplier = combo*player_count
-				var new_points = (points + multiplier) - int((points + multiplier))%5
-				points = max(new_points, points+1)
-			else:
-				points = ceil(points + log(player_count)*combo)
-				
-			%PointsLabel.text = "Points: " + str(int(points))
-			last_scoop_timestamp = Time.get_ticks_msec()
-			last_scoop = CORRECT
+		if event.pressed:
+			charge_timers[player_id] = 0.0
 		else:
-			wrong_scoop_stream.play()
-			#lives -=1
-			#%Lives.text="Lives: "+ str(lives)
-			#if lives == 0:
-				#game_over()
-			last_scoop = INCORRECT
-			combo = 1
-			change_timer(DEDUCTION)
-			next_scoop_spr[0].shake()
-			next_scoop_spr[0].spin()
+			# first time, where no press happened
+			if player_id not in charge_timers:
+				return
+			
+			var type = Scoop.Type.SPECIAL if charge_timers[player_id] >= CHARGE_TIME else Scoop.Type.NORMAL
+			spawn_scoop(type, player_id)
+			scoop_throw_stream.play()
+
+			if player_id == next_player_ids[0]:
+				next_player_ids.pop_front()
+				next_player_ids.append(sample_next_player())
+				#TODO implement SPECIAL scoop (holding down key)
+				bring_next_scoop_colors()
+
+				if last_scoop == CORRECT:
+					var time_diff = Time.get_ticks_msec() - last_scoop_timestamp
+					if time_diff < 500:
+						combo += 1
+					#FIXME better formula???????
+					var multiplier = combo*player_count
+					var new_points = (points + multiplier) - int((points + multiplier))%5
+					points = max(new_points, points+1)
+				else:
+					points = ceil(points + log(player_count)*combo)
+				
+				%PointsLabel.text = "Points: " + str(int(points))
+
+				last_scoop_timestamp = Time.get_ticks_msec()
+				last_scoop = CORRECT
+			else:
+				wrong_scoop_stream.play()
+				
+				last_scoop = INCORRECT
+				combo = 1
+				change_timer(DEDUCTION)
+				next_scoop_spr[0].shake()
+				next_scoop_spr[0].spin()
+			
 
 func bring_next_scoop_colors():
 	var instance = next_scoop_scene.instantiate()
 	instance.position = next_scoop_spr_spawn.position
-	instance.modulate = player_manager.player_colors[next_player_ids[-1]]
+	instance.player_id = next_player_ids[-1]
+	instance.size = next_scoop_spr_sizes[-1]
 	next_scoop_container.add_child(instance)
 	next_scoop_spr.append(instance)
 
@@ -134,19 +149,20 @@ func bring_next_scoop_colors():
 	for i in range(1, NEXT_SCOOPS + 1):
 		# var scoop_player_id = next_player_ids[i]
 		tween.tween_property(next_scoop_spr[i], "position", next_scoop_spr_positions[i - 1], 0.2)
-		tween.tween_property(next_scoop_spr[i], "size", next_scoop_spr_scales[i - 1], 0.2)
+		tween.tween_property(next_scoop_spr[i], "size", next_scoop_spr_sizes[i - 1], 0.2)
 
 		# next_scoop_spr[i].modulate = player_manager.player_colors[scoop_player_id]
 
 	next_scoop_spr.pop_front()
 
 func spawn_scoop(scoop_type, player_id) -> void:
-	var player_badge = player_manager.player_badges[player_manager.player_keys[player_id]]
+	var player_key = player_manager.player_keys[player_id]
+	var player_badge = player_manager.player_badges[player_key]
 
-	var scoop = scoop_scene.instantiate()
+	var badge_position = player_badge.position * get_viewport().canvas_transform
+	var scoop = player_manager.scoop_scenes[player_id].instantiate()
 	scoop.type = scoop_type
 	scoop.player_id = player_id
-	var badge_position = player_badge.position * get_viewport().canvas_transform
 	scoop.global_position = badge_position
 	scoop.size = %Scoop1.size
 	add_child(scoop)

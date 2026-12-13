@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c5vlrw8jyyhxq"]
 
 [ext_resource type="Script" uid="uid://cflcx762ycsve" path="res://scenes/scoop/next_scoop.gd" id="1_vbqxq"]
-[ext_resource type="Texture2D" uid="uid://bv6g0fvixio0f" path="res://assets/temp-scoop.png" id="2_wkref"]
 
 [node name="NextScoop" type="Control" unique_id=1826640148]
 layout_mode = 3
@@ -9,13 +8,3 @@ anchors_preset = 0
 offset_right = 192.0
 offset_bottom = 192.0
 script = ExtResource("1_vbqxq")
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=293690225]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_wkref")
-expand_mode = 4

@@ -1,9 +1,10 @@
 extends Control
 
+var player_id: int
 var keycode: int
 var color: Color
 
-@onready var scoop := $Scoop
+@onready var scoop
 @onready var label := $Key
 
 var start_position
@@ -13,8 +14,11 @@ var armed_tween
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var scoop_scene = PlayerManager.instance.scoop_scenes[player_id]
+	scoop = scoop_scene.instantiate()
+	add_child(scoop)
+
 	label.text = str(char(keycode))
-	scoop.modulate = color
 
 	scale = Vector2.ONE * 0.001
 	pivot_offset = size / 2
