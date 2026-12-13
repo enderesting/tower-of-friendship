@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dmgpltd30sqyj" path="res://scenes/gameplay/gameplay.gd" id="1_0w2j2"]
 [ext_resource type="Texture2D" uid="uid://bv6g0fvixio0f" path="res://assets/temp-scoop.png" id="2_gh441"]
+[ext_resource type="PackedScene" uid="uid://82c40kq653ny" path="res://scenes/scoop/scoop_00.tscn" id="3_i6m2i"]
 [ext_resource type="Shader" uid="uid://bejodscrtrh6d" path="res://scenes/gameplay/background.gdshader" id="3_lb4ud"]
 [ext_resource type="Texture2D" uid="uid://ceiswobw7c8lj" path="res://temp_assets/speech-bubble-148487_640-704927093.png" id="4_elju3"]
+[ext_resource type="PackedScene" uid="uid://cty81y3vyu0hn" path="res://scenes/scoop/scoop_01.tscn" id="4_td3fc"]
 [ext_resource type="Texture2D" uid="uid://cq5qc313sqyx7" path="res://assets/cone.png" id="5_bhb63"]
 [ext_resource type="Texture2D" uid="uid://bdm5r1qhv6mbf" path="res://temp_assets/bugs_heaven.jpg" id="6_bhb63"]
 [ext_resource type="Theme" uid="uid://drpuwefvd75t5" path="res://theme.tres" id="6_elju3"]
@@ -127,25 +129,25 @@ scale = Vector2(0.3103448, 0.31034482)
 texture = ExtResource("4_elju3")
 
 [node name="Nexts" type="Node2D" parent="SpeechBubble" unique_id=729524289]
-scale = Vector2(0.73255223, 0.7777779)
+scale = Vector2(3.2222228, 3.2222223)
 
 [node name="NextScoop1" parent="SpeechBubble/Nexts" unique_id=1826640148 instance=ExtResource("8_bhb63")]
-offset_left = -323.2989
-offset_top = -198.85721
-offset_right = -76.975876
-offset_bottom = 33.14279
+offset_left = -73.659424
+offset_top = -48.0
+offset_right = -23.659424
+offset_bottom = 7.0
 
 [node name="NextScoop2" parent="SpeechBubble/Nexts" unique_id=2120686346 instance=ExtResource("8_bhb63")]
-offset_left = -41.78689
-offset_top = -33.142937
-offset_right = 72.57744
-offset_bottom = 74.57142
+offset_left = -9.5
+offset_top = -7.724121
+offset_right = 20.5
+offset_bottom = 25.275879
 
 [node name="NextScoop3" parent="SpeechBubble/Nexts" unique_id=1529326449 instance=ExtResource("8_bhb63")]
-offset_left = 134.15813
-offset_top = -33.142937
-offset_right = 248.52246
-offset_bottom = 74.57142
+offset_left = 30.5
+offset_top = -7.724121
+offset_right = 60.5
+offset_bottom = 25.275879
 
 [node name="NextSpawn" type="Marker2D" parent="SpeechBubble" unique_id=880037452]
 position = Vector2(330.27783, 12.888916)
@@ -212,6 +214,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("6_elju3")
 script = ExtResource("6_pa1on")
+scoop_scenes = Array[PackedScene]([ExtResource("3_i6m2i"), ExtResource("4_td3fc")])
 
 [node name="PlayerJoinStream" type="AudioStreamPlayer" parent="CanvasLayer/Control/StartScreen" unique_id=1300805092]
 unique_name_in_owner = true

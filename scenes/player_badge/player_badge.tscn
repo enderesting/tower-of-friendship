@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bcb11msgb8tlp"]
 
-[ext_resource type="Texture2D" uid="uid://bv6g0fvixio0f" path="res://assets/temp-scoop.png" id="1_dj3mh"]
 [ext_resource type="Script" uid="uid://cklpvef1nwsax" path="res://scenes/player_badge/player_badge.gd" id="1_h5srf"]
 [ext_resource type="Theme" uid="uid://drpuwefvd75t5" path="res://theme.tres" id="2_8ty30"]
 [ext_resource type="FontFile" uid="uid://qhk7kib7xyi1" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="2_xytqc"]
@@ -11,16 +10,6 @@ anchors_preset = 0
 offset_right = 96.0
 offset_bottom = 100.0
 script = ExtResource("1_h5srf")
-
-[node name="Scoop" type="TextureRect" parent="." unique_id=627811326]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_dj3mh")
-expand_mode = 4
 
 [node name="Key" type="Label" parent="." unique_id=796134236]
 layout_mode = 1

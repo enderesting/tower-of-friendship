@@ -22,8 +22,10 @@ const COLOR_CODES := [
 ]
 
 @export var badge_scene := preload("res://scenes/player_badge/player_badge.tscn")
+@export var scoop_scenes: Array[PackedScene] = []
 
 var player_keys = []
+var key_to_player_id = {}
 var player_badges = {}
 var player_colors: Array
 
@@ -121,11 +123,14 @@ func add_player(keycode):
 
 	var new_instance = badge_scene.instantiate()
 	new_instance.keycode = keycode
+	new_instance.player_id = player_id
 	new_instance.position = badge_positions[player_id]
 	new_instance.color = player_colors[player_id]
+
 	badge_container.add_child(new_instance)
 	player_badges[keycode] = new_instance
 	player_keys.append(keycode)
+	key_to_player_id[keycode] = player_id
 	set_player_armed(keycode, true)
 
 	player_join_stream.pitch_scale = 1.0 + player_id * 0.05
