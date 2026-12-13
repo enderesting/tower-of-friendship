@@ -3,12 +3,11 @@ extends Node
 @export var scoop_scene := preload("res://scenes/scoop/scoop.tscn")
 @export var next_scoop_scene := preload("res://scenes/scoop/next_scoop.tscn")
 
-var lives = 3
+#var lives = 3
 
 const NEXT_SCOOPS = 3
 
 var scoop_position
-var scoop_scale
 var next_player_ids
 var next_scoop_spr
 
@@ -24,13 +23,25 @@ var next_scoop_spr
 @onready var wrong_scoop_stream = %WrongScoopStream
 @onready var scoop_throw_stream = %ScoopThrowStream
 @onready var scoop_land_stream = %ScoopLandStream
+@onready var timer = %Timer
 
 var next_scoop_spr_scales := []
 var next_scoop_spr_positions := []
 
+const INCORRECT = 0
+const CORRECT = 1
+#TODO difficulty levels?
+const DEDUCTION = -5
+
+var last_scoop = INCORRECT
+var last_scoop_timestamp = -1
+var combo = 0
+var points = 0
+
 func _ready() -> void:
+	timer.timeout.connect(_on_countdown_finished)
+	update_time_label()
 	scoop_position = %Scoop1.position
-	scoop_scale = %Scoop1.scale
 	%Scoop1.hide()
 
 	next_scoop_spr = next_scoop_container.get_children()
@@ -52,6 +63,9 @@ func _on_started():
 		var scoop_player_id = next_player_ids[i]
 		next_scoop_spr[i].modulate = player_manager.player_colors[scoop_player_id]
 
+func _process(delta: float) -> void:
+	update_time_label()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not player_manager.started:
 		return
@@ -64,18 +78,27 @@ func _unhandled_input(event: InputEvent) -> void:
 		spawn_scoop(Scoop.Type.NORMAL, player_id)
 		scoop_throw_stream.play()
 		
+		
+		
 		if event.keycode == player_manager.player_keys[next_player_ids[0]]:
 			next_player_ids.pop_front()
 			next_player_ids.append(sample_next_player())
 			#TODO implement SPECIAL scoop (holding down key)
 			bring_next_scoop_colors()
+			if last_scoop_timestamp != -1:
+				var time_diff = Time.get_ticks_msec() - last_scoop_timestamp
+				if time_diff < 500:
+					combo += 1
+			last_scoop_timestamp = Time.get_ticks_msec()
+			last_scoop = CORRECT
 		else:
 			wrong_scoop_stream.play()
-			lives -=1
-			%Lives.text="Lives: "+ str(lives)
-			if lives == 0:
-				game_over()
-
+			#lives -=1
+			#%Lives.text="Lives: "+ str(lives)
+			#if lives == 0:
+				#game_over()
+			last_scoop = INCORRECT
+			change_timer(DEDUCTION)
 			next_scoop_spr[0].shake()
 			next_scoop_spr[0].spin()
 
@@ -107,6 +130,7 @@ func spawn_scoop(scoop_type, player_id) -> void:
 	scoop.player_id = player_id
 	var badge_position = player_badge.position * get_viewport().canvas_transform
 	scoop.global_position = badge_position
+	scoop.size = %Scoop1.size
 	add_child(scoop)
 
 	var x_tween = create_tween()
@@ -124,6 +148,22 @@ func spawn_scoop(scoop_type, player_id) -> void:
 	camera_tween.tween_property(camera, "position:y", camera_y, 1.0).set_trans(Tween.TRANS_QUAD)
 	camera_tween.parallel().tween_property(speech_bubble, "position:y", min(speech_bubble_default_y, camera_y + 400), 1.0).set_trans(Tween.TRANS_QUAD)
 
+
+func update_time_label() -> void:
+	%TimeLabel.text = "Time: " + str(ceili(timer.time_left))
+
+func change_timer(increment: int) -> void:
+	var remaining = timer.time_left + increment
+	
+	if remaining <= 0:
+		timer.stop()
+		_on_countdown_finished()
+	else:
+		timer.start(remaining)
+		update_time_label()
+
+func _on_countdown_finished() -> void:
+	game_over()
 	
 func game_over() -> void:
 	game_over_stream.play()
