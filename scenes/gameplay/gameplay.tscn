@@ -191,6 +191,15 @@ theme = ExtResource("6_elju3")
 theme_override_font_sizes/font_size = 96
 text = "Points: "
 
+[node name="HighScoreLabel" type="Label" parent="CanvasLayer/Control" unique_id=1908052585]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 848.0
+offset_right = 378.0
+offset_bottom = 951.0
+theme_override_font_sizes/font_size = 50
+text = "High Score:"
+
 [node name="Lives" type="Label" parent="CanvasLayer/Control" unique_id=1775537441]
 unique_name_in_owner = true
 visible = false
@@ -202,6 +211,16 @@ offset_bottom = 156.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 96
 text = "Lives: 3"
+
+[node name="ComboLabel" type="Label" parent="CanvasLayer/Control" unique_id=958965214]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 77.0
+offset_top = 16.0
+offset_right = 278.0
+offset_bottom = 104.0
+theme_override_font_sizes/font_size = 60
+text = "Combo:"
 
 [node name="StartScreen" type="ColorRect" parent="CanvasLayer/Control" unique_id=2084152927]
 visible = false
@@ -355,13 +374,29 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.0
 
-[node name="Label" type="Label" parent="Gameover/VBoxContainer" unique_id=2077058711]
+[node name="Game Over" type="Label" parent="Gameover/VBoxContainer" unique_id=2077058711]
 layout_mode = 2
 theme = ExtResource("6_elju3")
 theme_override_font_sizes/font_size = 104
 text = "Game Over"
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="GOPoints" type="Label" parent="Gameover/VBoxContainer" unique_id=1765849963]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("6_elju3")
+theme_override_font_sizes/font_size = 40
+text = "Points: "
+
+[node name="GOHighScore" type="Label" parent="Gameover/VBoxContainer" unique_id=155213180]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("6_elju3")
+theme_override_font_sizes/font_size = 25
+text = "High Score:"
 
 [node name="Try Again" type="Button" parent="Gameover/VBoxContainer" unique_id=527783950]
 custom_minimum_size = Vector2(250, 100)

@@ -5,12 +5,14 @@ extends Node
 #var lives = 3
 
 const NEXT_SCOOPS = 3
-const CHARGE_TIME = 1
+const CHARGE_TIME = 0.5
 const SCOOP_GAP = 128
 
 #TODO difficulty levels?
 const INITIAL_TIME = 30
 const DEDUCTION = -5
+const TIME_DIFF = 500
+const SPECIAL_COMBO_BONUS = 5
 
 const INCORRECT = 0
 const CORRECT = 1
@@ -39,7 +41,7 @@ var next_scoop_spr_positions := []
 var last_scoop = INCORRECT
 var last_scoop_timestamp = -1
 
-var combo = 1.0
+var combo = 1
 var player_count = 0.0
 var points = 0.0
 var high_score = 0
@@ -66,7 +68,7 @@ func _on_started():
 	player_count = player_manager.player_keys.size()
 	timer.timeout.connect(_on_countdown_finished)
 	timer.start(INITIAL_TIME)
-	%TimeLabel.show()
+	%HighScoreLabel.text = "High Score: " + str(int(high_score))
 	update_time_label()
 	
 	## next scoop logic
@@ -100,32 +102,38 @@ func _unhandled_input(event: InputEvent) -> void:
 			if player_id not in charge_timers:
 				return
 			
-			var type = Scoop.Type.SPECIAL if charge_timers[player_id] >= CHARGE_TIME else Scoop.Type.NORMAL
+			var is_special = false
+			if charge_timers[player_id] >= CHARGE_TIME:
+				is_special = true
+			
+			var type = Scoop.Type.SPECIAL if is_special else Scoop.Type.NORMAL
 			spawn_scoop(type, player_id)
 			scoop_throw_stream.play()
 
 			if player_id == next_player_ids[0]:
 				next_player_ids.pop_front()
 				next_player_ids.append(sample_next_player())
-				#TODO implement SPECIAL scoop (holding down key)
 				bring_next_scoop_colors()
 
 				if last_scoop == CORRECT:
 					var time_diff = Time.get_ticks_msec() - last_scoop_timestamp
-					if time_diff < 500:
+					if is_special:
+						combo += SPECIAL_COMBO_BONUS
+					elif time_diff < TIME_DIFF:
 						combo += 1
 					else:
 						combo = 1
+					%ComboLabel.text = "Combo:\n" + str(combo)
+					
 					#FIXME better formula???????
-					var multiplier = combo*player_count
+					var multiplier = combo * player_count 
 					var new_points = (points + multiplier) - int((points + multiplier))%5
 					points = max(new_points, points+5)
 				else:
 					points = ceil(points + log(player_count)*combo)
 					
-				
 				%PointsLabel.text = "Points: " + str(int(points))
-
+				
 				last_scoop_timestamp = Time.get_ticks_msec()
 				last_scoop = CORRECT
 			else:
@@ -207,6 +215,8 @@ func game_over() -> void:
 	game_over_stream.play()
 	if points > high_score:
 		high_score = points
+	%GOPoints.text = "Points: " + str(int(points))
+	%GOPoints.text = "High Score: " + str(int(high_score))
 	%Gameover.visible = true
 
 func _on_game_over_stream_finished() -> void:
