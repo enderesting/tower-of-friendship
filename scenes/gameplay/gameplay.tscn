@@ -4,14 +4,16 @@
 [ext_resource type="Texture2D" uid="uid://bv6g0fvixio0f" path="res://assets/temp-scoop.png" id="2_gh441"]
 [ext_resource type="PackedScene" uid="uid://82c40kq653ny" path="res://scenes/scoop/scoop_00.tscn" id="3_i6m2i"]
 [ext_resource type="Shader" uid="uid://bejodscrtrh6d" path="res://scenes/gameplay/background.gdshader" id="3_lb4ud"]
-[ext_resource type="Texture2D" uid="uid://ceiswobw7c8lj" path="res://temp_assets/speech-bubble-148487_640-704927093.png" id="4_elju3"]
 [ext_resource type="PackedScene" uid="uid://cty81y3vyu0hn" path="res://scenes/scoop/scoop_01.tscn" id="4_td3fc"]
 [ext_resource type="Texture2D" uid="uid://cq5qc313sqyx7" path="res://assets/cone.png" id="5_bhb63"]
+[ext_resource type="Texture2D" uid="uid://dlxqli7hkspkk" path="res://assets/bugs/speech_bubble_0000.png" id="6_7cr05"]
 [ext_resource type="Texture2D" uid="uid://bdm5r1qhv6mbf" path="res://temp_assets/bugs_heaven.jpg" id="6_bhb63"]
 [ext_resource type="Theme" uid="uid://drpuwefvd75t5" path="res://theme.tres" id="6_elju3"]
 [ext_resource type="FontFile" uid="uid://qhk7kib7xyi1" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="6_gh441"]
 [ext_resource type="Script" uid="uid://qepy4i3aw53v" path="res://scenes/start_screen/player_manager.gd" id="6_pa1on"]
+[ext_resource type="Texture2D" uid="uid://7wvxeiggfgh1" path="res://assets/bugs/speech_bubble_0001.png" id="7_sxh0i"]
 [ext_resource type="PackedScene" uid="uid://c5vlrw8jyyhxq" path="res://scenes/scoop/next_scoop.tscn" id="8_bhb63"]
+[ext_resource type="Texture2D" uid="uid://csd7rwcgrbt4i" path="res://assets/bugs/speech_bubble_0002.png" id="8_c6mtg"]
 [ext_resource type="PackedScene" uid="uid://do86jtmjj4qym" path="res://scenes/scoop/scoop_02.tscn" id="11_2eo0c"]
 [ext_resource type="AudioStream" uid="uid://cfp04gd0rw70v" path="res://assets/PlayerJoinSound.mp3" id="11_bhb63"]
 [ext_resource type="PackedScene" uid="uid://b40ncwplm0dm6" path="res://scenes/scoop/scoop_03.tscn" id="12_pimn4"]
@@ -33,6 +35,23 @@ shader_parameter/blur = 0.0
 
 [sub_resource type="Gradient" id="Gradient_lb4ud"]
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lsvd2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_7cr05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_c6mtg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_sxh0i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pvrqi"]
 
@@ -129,37 +148,41 @@ grow_vertical = 2
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_gh441")
 
-[node name="SpeechBubble" type="Sprite2D" parent="." unique_id=1630559450]
+[node name="SpeechBubble" type="AnimatedSprite2D" parent="." unique_id=461872007]
 unique_name_in_owner = true
 clip_children = 2
-position = Vector2(1161.5, 776)
-scale = Vector2(0.3103448, 0.31034482)
-texture = ExtResource("4_elju3")
+position = Vector2(1274, 776)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_lsvd2")
+autoplay = "default"
+frame = 1
+frame_progress = 0.46725896
 
 [node name="Nexts" type="Node2D" parent="SpeechBubble" unique_id=729524289]
-scale = Vector2(3.2222228, 3.2222223)
+position = Vector2(0, -0.00024414063)
+scale = Vector2(1.4285712, 1.4285712)
 
 [node name="NextScoop1" parent="SpeechBubble/Nexts" unique_id=1826640148 instance=ExtResource("8_bhb63")]
-offset_left = -73.659424
+offset_left = -89.5
 offset_top = -48.0
-offset_right = -23.659424
-offset_bottom = 7.0
+offset_right = -25.5
+offset_bottom = 22.400002
 
 [node name="NextScoop2" parent="SpeechBubble/Nexts" unique_id=2120686346 instance=ExtResource("8_bhb63")]
-offset_left = -9.5
-offset_top = -7.724121
-offset_right = 20.5
-offset_bottom = 25.275879
+offset_left = -1.9999986
+offset_top = -27.149792
+offset_right = 33.5
+offset_bottom = 11.9002075
 
 [node name="NextScoop3" parent="SpeechBubble/Nexts" unique_id=1529326449 instance=ExtResource("8_bhb63")]
-offset_left = 30.5
-offset_top = -7.724121
-offset_right = 60.5
-offset_bottom = 25.275879
+offset_left = 60.0
+offset_top = -24.94983
+offset_right = 92.5
+offset_bottom = 10.800171
 
 [node name="NextSpawn" type="Marker2D" parent="SpeechBubble" unique_id=880037452]
-position = Vector2(330.27783, 12.888916)
-scale = Vector2(0.73255223, 0.7777778)
+position = Vector2(146.42859, 5.7141113)
+scale = Vector2(0.32477677, 0.34482753)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=731709717]
 position = Vector2(960, 540)
