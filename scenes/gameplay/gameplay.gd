@@ -114,13 +114,15 @@ func _unhandled_input(event: InputEvent) -> void:
 					var time_diff = Time.get_ticks_msec() - last_scoop_timestamp
 					if time_diff < 500:
 						combo += 1
+					else:
+						combo = 1
 					#FIXME better formula???????
 					var multiplier = combo*player_count
 					var new_points = (points + multiplier) - int((points + multiplier))%5
-					points = max(new_points, points+1)
+					points = max(new_points, points+5)
 				else:
 					points = ceil(points + log(player_count)*combo)
-				combo = 1
+					
 				
 				%PointsLabel.text = "Points: " + str(int(points))
 
