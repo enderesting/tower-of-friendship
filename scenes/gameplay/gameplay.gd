@@ -46,7 +46,7 @@ var last_scoop_timestamp = -1
 
 var combo = 1
 var player_count = 0.0
-var points = 0.0
+var points = 0
 static var high_score = 0
 var charge_timers := {}
 
@@ -71,6 +71,7 @@ func _on_started():
 	player_count = player_manager.player_keys.size()
 	timer.timeout.connect(_on_countdown_finished)
 	timer.start(INITIAL_TIME)
+	%PointsLabel.text = "Points: " + str(int(points))
 	%HighScoreLabel.text = "High Score: " + str(int(high_score))
 	update_time_label()
 	
@@ -144,6 +145,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				
 				last_scoop = INCORRECT
 				combo = 1
+				%ComboLabel.text = "Combo:\n" + str(combo)
 				change_timer(DEDUCTION)
 				next_scoop_spr[0].shake()
 				next_scoop_spr[0].spin()
