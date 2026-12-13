@@ -39,6 +39,7 @@ var is_game_over := false
 @onready var scoop_throw_stream = %ScoopThrowStream
 @onready var scoop_land_stream = %ScoopLandStream
 @onready var timer = %Timer
+@onready var scoops_container = $Scoops
 
 var next_scoop_spr_sizes := []
 var next_scoop_spr_positions := []
@@ -94,7 +95,12 @@ func _on_started():
 func _process(delta: float) -> void:
 	update_time_label()
 	for player_id in charge_timers:
-		charge_timers[player_id] += delta
+		if charge_timers[player_id] < CHARGE_TIME:
+			charge_timers[player_id] += delta
+			if charge_timers[player_id] >= CHARGE_TIME:
+				player_manager.get_player_badge(player_id).set_decorated(true)
+				player_manager.get_player_badge(player_id).flash()
+				%ScoopChargeStream.play()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -167,6 +173,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				next_scoop_spr[0].shake()
 				next_scoop_spr[0].spin()
 			
+			player_manager.get_player_badge(player_id).set_decorated(false)
+			charge_timers.erase(player_id)
 
 func bring_next_scoop_colors():
 	var instance = next_scoop_scene.instantiate()
@@ -198,14 +206,14 @@ func spawn_scoop(scoop_type, player_id) -> void:
 	scoop.type = scoop_type
 	scoop.player_id = player_id
 	scoop.global_position = badge_position
-	scoop.size = %Scoop1.size
-	add_child(scoop)
+	scoops_container.add_child(scoop)
 
 	var x_tween = create_tween()
 	x_tween.tween_property(scoop, "position:x", scoop_position.x, 0.5)
+	x_tween.parallel().tween_property(scoop, "size", %Scoop1.size, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	
 	var y_tween = create_tween()
-	y_tween.tween_property(scoop, "position:y", min(scoop.position.y, scoop_position.y) - 100, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	y_tween.tween_property(scoop, "position:y", min(scoop.position.y, scoop_position.y) - 200, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	y_tween.tween_property(scoop, "position:y", scoop_position.y, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	y_tween.tween_callback(scoop_land_stream.play)
 	

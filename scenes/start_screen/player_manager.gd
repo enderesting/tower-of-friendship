@@ -125,6 +125,7 @@ func start_game():
 
 	for keycode in player_badges:
 		set_player_armed(keycode, false)
+		player_badges[keycode].set_decorated(false)
 	
 	game_started.emit()
 
@@ -150,6 +151,11 @@ func add_player(keycode):
 	player_join_stream.pitch_scale = 1.0 + player_id * 0.05
 	player_join_stream.play()
 	refresh_count_label()
+
+
+func get_player_badge(player_id):
+	var player_key = player_keys[player_id]
+	return player_badges[player_key]
 
 
 func refresh_count_label():

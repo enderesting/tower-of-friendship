@@ -3,6 +3,14 @@
 [ext_resource type="Script" uid="uid://cklpvef1nwsax" path="res://scenes/player_badge/player_badge.gd" id="1_h5srf"]
 [ext_resource type="Theme" uid="uid://drpuwefvd75t5" path="res://theme.tres" id="2_8ty30"]
 [ext_resource type="FontFile" uid="uid://qhk7kib7xyi1" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="2_xytqc"]
+[ext_resource type="Texture2D" uid="uid://b0miaiutgny1u" path="res://temp_assets/ball.svg" id="4_h5srf"]
+
+[sub_resource type="Curve" id="Curve_25ypo"]
+_data = [Vector2(0, 0.3313253), 0.0, 0.6686747, 0, 1, Vector2(1, 1), 0.6686747, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_h5srf"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="PlayerBadge" type="Control" unique_id=1188920818]
 layout_mode = 3
@@ -30,3 +38,31 @@ theme_override_font_sizes/font_size = 32
 text = "E"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Center" type="Control" parent="." unique_id=553314727]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FlashParticles" type="CPUParticles2D" parent="Center" unique_id=922225797]
+unique_name_in_owner = true
+position = Vector2(16, 11)
+emitting = false
+amount = 1
+texture = ExtResource("4_h5srf")
+lifetime = 0.25
+one_shot = true
+gravity = Vector2(0, 0)
+scale_amount_min = 7.0
+scale_amount_max = 7.0
+scale_amount_curve = SubResource("Curve_25ypo")
+color_ramp = SubResource("Gradient_h5srf")

@@ -27,9 +27,11 @@ func _ready() -> void:
 
 	grow()
 
+
 func grow():
 	var tween = create_tween()
 	tween.tween_property(self, "scale", Vector2.ONE, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
 
 func shake():
 	var tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -37,6 +39,10 @@ func shake():
 		tween.tween_property(self, "position:x", start_position.x - 6, 0.04)
 		tween.tween_property(self, "position:x", start_position.x + 6, 0.04)
 
+func flash():
+	var tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "modulate", Color.WHITE, 0.25).from(Color.WHITE * 4)
+	%FlashParticles.restart()
 
 # func spin():
 # 	var rotation_amount = 30 * (-1 if rotation_degrees > 0 else 1)
@@ -44,6 +50,10 @@ func shake():
 # 	rotation_tween.tween_property(self, "rotation_degrees", rotation_amount, 0.1)
 # 	rotation_tween.tween_property(self, "rotation_degrees", -rotation_amount, 0.2)
 # 	rotation_tween.tween_property(self, "rotation_degrees", 0, 0.1)
+
+
+func set_decorated(value):
+	scoop.set_type(Scoop.Type.SPECIAL if value else Scoop.Type.NORMAL)
 
 
 func set_armed(value):
