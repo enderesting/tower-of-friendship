@@ -19,6 +19,11 @@ var next_scoop_spr
 @onready var next_scoop_spr_spawn := speech_bubble.get_node("NextSpawn")
 @onready var speech_bubble_default_y = speech_bubble.position.y
 @onready var next_scoop_container = %SpeechBubble/Nexts
+@onready var game_start_stream = %GameStartStream
+@onready var game_over_stream = %GameOverStream
+@onready var wrong_scoop_stream = %WrongScoopStream
+@onready var scoop_throw_stream = %ScoopThrowStream
+@onready var scoop_land_stream = %ScoopLandStream
 
 var next_scoop_spr_scales := []
 var next_scoop_spr_positions := []
@@ -39,6 +44,7 @@ func sample_next_player():
 	return randi_range(0, player_manager.player_count() - 1)
 
 func _on_started():
+	game_start_stream.play()
 	## next scoop logic
 	next_player_ids = [sample_next_player(), sample_next_player(), sample_next_player()]
 
@@ -56,6 +62,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		var player_id = player_manager.player_keys.find(event.keycode)
 		spawn_scoop(Scoop.Type.NORMAL, player_id)
+		scoop_throw_stream.play()
 		
 		if event.keycode == player_manager.player_keys[next_player_ids[0]]:
 			next_player_ids.pop_front()
@@ -63,6 +70,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			#TODO implement SPECIAL scoop (holding down key)
 			bring_next_scoop_colors()
 		else:
+			wrong_scoop_stream.play()
 			lives -=1
 			%Lives.text="Lives: "+ str(lives)
 			if lives == 0:
@@ -107,6 +115,7 @@ func spawn_scoop(scoop_type, player_id) -> void:
 	var y_tween = create_tween()
 	y_tween.tween_property(scoop, "position:y", min(scoop.position.y, scoop_position.y) - 100, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	y_tween.tween_property(scoop, "position:y", scoop_position.y, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	y_tween.tween_callback(scoop_land_stream.play)
 	
 	scoop_position.y -= 50
 
@@ -117,6 +126,8 @@ func spawn_scoop(scoop_type, player_id) -> void:
 
 	
 func game_over() -> void:
+	game_over_stream.play()
 	%Gameover.visible = true
+
+func _on_game_over_stream_finished() -> void:
 	get_tree().paused = true
-	

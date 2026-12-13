@@ -10,6 +10,7 @@
 [ext_resource type="FontFile" uid="uid://qhk7kib7xyi1" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="6_gh441"]
 [ext_resource type="Script" uid="uid://qepy4i3aw53v" path="res://scenes/start_screen/player_manager.gd" id="6_pa1on"]
 [ext_resource type="PackedScene" uid="uid://c5vlrw8jyyhxq" path="res://scenes/scoop/next_scoop.tscn" id="8_bhb63"]
+[ext_resource type="AudioStream" uid="uid://cfp04gd0rw70v" path="res://assets/PlayerJoinSound.mp3" id="11_bhb63"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_elju3"]
 shader = ExtResource("3_lb4ud")
@@ -174,6 +175,11 @@ grow_vertical = 2
 theme = ExtResource("6_elju3")
 script = ExtResource("6_pa1on")
 
+[node name="PlayerJoinStream" type="AudioStreamPlayer" parent="CanvasLayer/Control/StartScreen" unique_id=1300805092]
+unique_name_in_owner = true
+stream = ExtResource("11_bhb63")
+max_polyphony = 5
+
 [node name="Prompt" type="Label" parent="CanvasLayer/Control/StartScreen" unique_id=684486282]
 layout_mode = 1
 anchors_preset = 5
@@ -334,3 +340,21 @@ custom_minimum_size = Vector2(250, 100)
 layout_mode = 2
 theme = ExtResource("6_elju3")
 text = "Exit"
+
+[node name="WrongScoopStream" type="AudioStreamPlayer" parent="." unique_id=287486905]
+unique_name_in_owner = true
+
+[node name="ScoopThrowStream" type="AudioStreamPlayer" parent="." unique_id=1827546130]
+unique_name_in_owner = true
+max_polyphony = 3
+
+[node name="GameOverStream" type="AudioStreamPlayer" parent="." unique_id=304959545]
+unique_name_in_owner = true
+
+[node name="GameStartStream" type="AudioStreamPlayer" parent="." unique_id=663206134]
+unique_name_in_owner = true
+
+[node name="ScoopLandStream" type="AudioStreamPlayer" parent="." unique_id=1421370754]
+unique_name_in_owner = true
+
+[connection signal="finished" from="GameOverStream" to="." method="_on_game_over_stream_finished"]
