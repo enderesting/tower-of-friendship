@@ -2,7 +2,6 @@ extends Control
 
 var player_id: int
 var keycode: int
-var color: Color
 
 @onready var scoop
 @onready var label := $Key

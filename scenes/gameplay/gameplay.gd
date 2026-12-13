@@ -303,7 +303,7 @@ func _on_game_over_stream_finished() -> void:
 
 func _on_try_again_pressed() -> void:
 	PlayerManager.saved_keys = player_manager.player_keys.duplicate()
-	PlayerManager.saved_colors = player_manager.player_colors.duplicate()
+	PlayerManager.saved_scoop_scenes = player_manager.scoop_scenes.duplicate()
 	PlayerManager.restart_pending = true
 	PlayerManager.auto_start = true
 	get_tree().paused = false
@@ -311,7 +311,7 @@ func _on_try_again_pressed() -> void:
 
 func _on_back_to_lobby_pressed() -> void:
 	PlayerManager.saved_keys.clear()
-	PlayerManager.saved_colors.clear()
+	PlayerManager.saved_scoop_scenes.clear()
 	PlayerManager.restart_pending = false
 	PlayerManager.auto_start = false
 	get_tree().paused = false

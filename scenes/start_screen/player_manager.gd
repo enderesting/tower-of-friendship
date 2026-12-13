@@ -4,7 +4,7 @@ extends Control
 static var instance: PlayerManager
 
 static var saved_keys: Array = []
-static var saved_colors: Array = []
+static var saved_scoop_scenes: Array = []
 static var restart_pending := false
 static var auto_start := false
 
@@ -12,19 +12,6 @@ signal game_started
 
 const PLAYER_CAP := 10
 const START_DURATION := 0.1
-
-const COLOR_CODES := [
-	Color("#FF6B6B"),
-	Color("#FFA94D"),
-	Color("#FFD43B"),
-	Color("#A9E34B"),
-	Color("#38D9A9"),
-	Color("#22B8CF"),
-	Color("#4DABF7"),
-	Color("#748FFC"),
-	Color("#B197FC"),
-	Color("#FF8FAB"),
-]
 
 @export var badge_scene := preload("res://scenes/player_badge/player_badge.tscn")
 @export var scoop_scenes: Array[PackedScene] = []
@@ -59,14 +46,13 @@ func _ready() -> void:
 	for child in badge_positions_container.get_children():
 		badge_positions.append(child.position)
 	
-	player_colors = COLOR_CODES.duplicate()
-	player_colors.shuffle()
+	scoop_scenes.shuffle()
 
 	show()
 	
 	if restart_pending:
 		restart_pending = false
-		player_colors = saved_colors.duplicate()
+		scoop_scenes = saved_scoop_scenes.duplicate()
 		for key in saved_keys:
 			add_player(key)
 		if auto_start:
@@ -147,7 +133,6 @@ func add_player(keycode):
 	new_instance.keycode = keycode
 	new_instance.player_id = player_id
 	new_instance.position = badge_positions[player_id]
-	new_instance.color = player_colors[player_id]
 
 	badge_container.add_child(new_instance)
 	player_badges[keycode] = new_instance
