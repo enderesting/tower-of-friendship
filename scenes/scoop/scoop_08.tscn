@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://cf732p8albaxh" path="res://assets/scoops/scoop_decor_81.png" id="7_q5yr1"]
 
 [node name="Scoop" unique_id=363631041 instance=ExtResource("1_8brve")]
+offset_right = 73.0
+offset_bottom = 82.0
 texture = ExtResource("2_6lylk")
 
 [node name="ScoopDecor03" type="TextureRect" parent="." index="0" unique_id=46647999]
@@ -21,6 +23,8 @@ anchor_bottom = 0.35
 texture = ExtResource("3_d2tt2")
 expand_mode = 1
 script = ExtResource("4_v3i8f")
+var_position = Vector2(5, 5)
+var_rotation_degrees = 10
 metadata/_edit_use_anchors_ = true
 
 [node name="ScoopDecor05" type="TextureRect" parent="." index="1" unique_id=1583459814]
@@ -33,6 +37,8 @@ anchor_bottom = 0.32
 texture = ExtResource("3_d2tt2")
 expand_mode = 1
 script = ExtResource("4_v3i8f")
+var_position = Vector2(5, 5)
+var_rotation_degrees = 10
 metadata/_edit_use_anchors_ = true
 
 [node name="ScoopDecor04" type="TextureRect" parent="." index="2" unique_id=1975727530]
@@ -40,14 +46,13 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3222222
 anchor_top = 0.36
-anchor_right = 0.66666657
-anchor_bottom = 0.5899999
-offset_right = -18.190079
-offset_bottom = -13.495865
-scale = Vector2(2.42, 2.42)
+anchor_right = 0.6111111
+anchor_bottom = 0.55
 texture = ExtResource("5_d2tt2")
 expand_mode = 1
 script = ExtResource("4_v3i8f")
+var_position = Vector2(5, 5)
+var_rotation_degrees = 10
 metadata/_edit_use_anchors_ = true
 
 [node name="ScoopDecor06" type="TextureRect" parent="." index="3" unique_id=2109158986]
@@ -55,14 +60,13 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.055555556
 anchor_top = 0.039999995
-anchor_right = 0.36666667
-anchor_bottom = 0.27999997
-offset_right = -16.429752
-offset_bottom = -14.082642
-scale = Vector2(2.42, 2.42)
+anchor_right = 0.35555556
+anchor_bottom = 0.3
 texture = ExtResource("6_v3i8f")
 expand_mode = 1
 script = ExtResource("4_v3i8f")
+var_position = Vector2(5, 5)
+var_rotation_degrees = 10
 metadata/_edit_use_anchors_ = true
 
 [node name="ScoopDecor07" type="TextureRect" parent="." index="4" unique_id=2125482679]
@@ -70,12 +74,11 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.64444447
 anchor_top = 0.029999997
-anchor_right = 0.9555556
-anchor_bottom = 0.26999995
-offset_right = -16.429756
-offset_bottom = -14.082642
-scale = Vector2(2.42, 2.42)
+anchor_right = 0.96666664
+anchor_bottom = 0.33
 texture = ExtResource("7_q5yr1")
 expand_mode = 1
 script = ExtResource("4_v3i8f")
+var_position = Vector2(5, 5)
+var_rotation_degrees = 10
 metadata/_edit_use_anchors_ = true
