@@ -223,7 +223,7 @@ func game_over() -> void:
 	if points > high_score:
 		high_score = points
 	%GOPoints.text = "Points: " + str(int(points))
-	%GOPoints.text = "High Score: " + str(int(high_score))
+	%GOHighScore.text = "High Score: " + str(int(high_score))
 	%Gameover.visible = true
 
 func _on_game_over_stream_finished() -> void:

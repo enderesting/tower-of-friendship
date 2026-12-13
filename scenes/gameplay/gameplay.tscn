@@ -252,6 +252,7 @@ offset_right = 280.0
 offset_bottom = 104.0
 theme_override_font_sizes/font_size = 60
 text = "Combo:"
+horizontal_alignment = 1
 
 [node name="StartScreen" type="ColorRect" parent="CanvasLayer/Control" unique_id=2084152927]
 visible = false
