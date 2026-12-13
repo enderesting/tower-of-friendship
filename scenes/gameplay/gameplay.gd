@@ -25,7 +25,7 @@ var next_player_ids
 var next_scoop_spr
 var is_game_over := false
 
-
+var deduction_stack = 0
 
 @onready var player_manager = PlayerManager.instance
 @onready var camera := $Camera2D
@@ -173,8 +173,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				%ComboLabel.text = "Combo:\n" + str(combo-1)
 				%ComboTimer.stop()
 				%ComboTimerBar.hide()
+				deduction_stack += DEDUCTION
 				change_timer(DEDUCTION)
-				show_minus_time_indicator(DEDUCTION)
+				show_minus_time_indicator(deduction_stack)
+
 				next_scoop_spr[0].shake()
 				next_scoop_spr[0].spin()
 			
@@ -231,6 +233,7 @@ func spawn_scoop(scoop_type, player_id) -> void:
 
 func show_minus_time_indicator(number: int) -> void:
 	minus_time_tween = animate_popup(%MinusTime, str(number), minus_time_tween)
+	minus_time_tween.tween_callback(func(): deduction_stack = 0)
 
 func show_plus_combo_indicator(number: int) -> void:
 	plus_combo_tween = animate_popup(%PlusCombo, "+" + str(number), plus_combo_tween)
