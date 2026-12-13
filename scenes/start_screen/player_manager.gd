@@ -38,12 +38,14 @@ var start_timer := 0.0
 var starting = false
 var started = false
 var start_reset_tween: Tween
+var players_exist = false
 
 @onready var badge_container := %Badges
 @onready var badge_positions_container := %BadgePositions
 @onready var count_label := %CountLabel
 @onready var start_bar := %StartBar
 @onready var player_join_stream := %PlayerJoinStream
+@onready var hold_label := %HoldLabel
 
 var badge_positions := []
 
@@ -52,6 +54,8 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	hold_label.visible = false
+	
 	for child in badge_positions_container.get_children():
 		badge_positions.append(child.position)
 	
@@ -81,6 +85,9 @@ func _input(event: InputEvent) -> void:
 			set_player_armed(keycode, event.pressed)
 		elif not started:
 			add_player(keycode)
+			if not players_exist:
+				start_flashing_label(hold_label)
+				players_exist = true
 
 
 func set_player_armed(keycode, armed):
@@ -156,6 +163,12 @@ func add_player(keycode):
 func get_player_badge(player_id):
 	var player_key = player_keys[player_id]
 	return player_badges[player_key]
+
+func start_flashing_label(label: Label):
+	var flash = create_tween().set_loops()
+	flash.tween_property(label, "modulate:a", 0.35, 0.5)
+	flash.tween_property(label, "modulate:a", 1.0, 0.5)
+	label.visible = true
 
 
 func refresh_count_label():
