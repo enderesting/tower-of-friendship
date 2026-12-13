@@ -1,4 +1,4 @@
-extends Sprite2D
+extends TextureRect
 
 @export var var_position = Vector2(10, 10)
 @export var var_rotation_degrees = 30

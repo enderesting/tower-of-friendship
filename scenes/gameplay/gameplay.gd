@@ -6,6 +6,7 @@ extends Node
 
 const NEXT_SCOOPS = 3
 const CHARGE_TIME = 1
+const SCOOP_GAP = 128
 
 #TODO difficulty levels?
 const INITIAL_TIME = 30
@@ -175,7 +176,7 @@ func spawn_scoop(scoop_type, player_id) -> void:
 	y_tween.tween_property(scoop, "position:y", scoop_position.y, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	y_tween.tween_callback(scoop_land_stream.play)
 	
-	scoop_position.y -= 50
+	scoop_position.y -= SCOOP_GAP
 
 	var camera_y = min(scoop_position.y, camera_default_y)
 	var camera_tween = create_tween()

@@ -9,20 +9,38 @@
 [node name="Scoop" unique_id=363631041 instance=ExtResource("1_7fwl5")]
 texture = ExtResource("2_xdrrn")
 
-[node name="ScoopDecor00" type="Sprite2D" parent="." index="0" unique_id=626497935]
-position = Vector2(29.1, 39.100002)
-scale = Vector2(0.2, 0.2)
+[node name="ScoopDecor03" type="TextureRect" parent="." index="0" unique_id=46647999]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.26666668
+anchor_top = 0.34
+anchor_right = 0.37777779
+anchor_bottom = 0.44
 texture = ExtResource("3_m6qkk")
+expand_mode = 1
 script = ExtResource("3_fxqmh")
+metadata/_edit_use_anchors_ = true
 
-[node name="ScoopDecor01" type="Sprite2D" parent="." index="1" unique_id=1987871731]
-position = Vector2(69.1, 37.1)
-scale = Vector2(0.2, 0.2)
+[node name="ScoopDecor05" type="TextureRect" parent="." index="1" unique_id=1583459814]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7111111
+anchor_top = 0.32
+anchor_right = 0.82222223
+anchor_bottom = 0.42
 texture = ExtResource("3_m6qkk")
+expand_mode = 1
 script = ExtResource("3_fxqmh")
+metadata/_edit_use_anchors_ = true
 
-[node name="ScoopDecor02" type="Sprite2D" parent="." index="2" unique_id=1374245838]
-position = Vector2(53.100002, 47.100002)
-scale = Vector2(0.2, 0.2)
+[node name="ScoopDecor04" type="TextureRect" parent="." index="2" unique_id=1975727530]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45555556
+anchor_top = 0.42
+anchor_right = 0.65555555
+anchor_bottom = 0.53
 texture = ExtResource("5_6a2q5")
+expand_mode = 1
 script = ExtResource("3_fxqmh")
+metadata/_edit_use_anchors_ = true
