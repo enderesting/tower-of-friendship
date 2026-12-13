@@ -245,7 +245,19 @@ offset_right = 1542.0
 offset_bottom = 140.0
 theme = ExtResource("6_elju3")
 theme_override_font_sizes/font_size = 96
-text = "Time:"
+text = "Time: 30"
+
+[node name="MinusTime" type="Label" parent="CanvasLayer/Control/TimeLabel" unique_id=875531965]
+layout_mode = 0
+offset_left = 243.0
+offset_top = 118.0
+offset_right = 393.0
+offset_bottom = 177.0
+theme_override_colors/font_color = Color(1, 0.39672476, 0.33764607, 1)
+theme_override_colors/font_outline_color = Color(0.40390328, 8.4228816e-07, 9.62615e-08, 1)
+theme_override_font_sizes/font_size = 40
+text = "- 5"
+horizontal_alignment = 1
 
 [node name="PointsLabel" type="Label" parent="CanvasLayer/Control" unique_id=1887595618]
 unique_name_in_owner = true
@@ -295,10 +307,10 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
-offset_left = 216.0
-offset_top = 124.0
-offset_right = 274.0
-offset_bottom = 183.0
+offset_left = 151.0
+offset_top = 184.0
+offset_right = 209.0
+offset_bottom = 243.0
 theme_override_colors/font_color = Color(0.5402449, 0.90213996, 0.9930311, 1)
 theme_override_colors/font_outline_color = Color(0, 0.20742741, 0.99999946, 1)
 theme_override_font_sizes/font_size = 40
