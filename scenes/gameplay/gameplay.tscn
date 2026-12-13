@@ -265,8 +265,22 @@ offset_top = 16.0
 offset_right = 280.0
 offset_bottom = 104.0
 theme_override_font_sizes/font_size = 60
-text = "Combo:"
+text = "Combo:
+0"
 horizontal_alignment = 1
+
+[node name="PlusCombo" type="Label" parent="CanvasLayer/Control" unique_id=1592339419]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 216.0
+offset_top = 124.0
+offset_right = 274.0
+offset_bottom = 183.0
+theme_override_colors/font_color = Color(0.5402449, 0.90213996, 0.9930311, 1)
+theme_override_colors/font_outline_color = Color(0, 0.20742741, 0.99999946, 1)
+theme_override_font_sizes/font_size = 40
+text = "+ 1"
 
 [node name="StartScreen" type="ColorRect" parent="CanvasLayer/Control" unique_id=2084152927]
 visible = false
