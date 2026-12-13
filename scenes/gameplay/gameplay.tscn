@@ -34,6 +34,8 @@
 [ext_resource type="AudioStream" uid="uid://ccpt6y40mcyn0" path="res://assets/sfx/zapsplat_cartoon_bird_poop_hit_surface_splat_squelch_003_74092.wav" id="27_uk6ut"]
 [ext_resource type="AudioStream" uid="uid://7s2n6d1ninvx" path="res://assets/sfx/scoop_land_2.wav.wav" id="28_asbid"]
 [ext_resource type="AudioStream" uid="uid://da32vfka6bypy" path="res://assets/sfx/zapsplat_cartoon_bird_poop_hit_surface_splat_squelch_008_74097.wav" id="28_llpom"]
+[ext_resource type="AudioStream" uid="uid://b8p6yvtxyho5d" path="res://assets/sfx/wrong_scoop_1.wav" id="28_xy201"]
+[ext_resource type="AudioStream" uid="uid://dfnapmr14ajv" path="res://assets/sfx/wrong_scoop_2.wav" id="29_sa0aj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2aaaq"]
 shader = ExtResource("3_lb4ud")
@@ -119,6 +121,13 @@ corner_radius_bottom_left = 8
 [sub_resource type="GDScript" id="GDScript_7jktm"]
 script/source = "extends CanvasLayer
 "
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fe2bc"]
+playback_mode = 1
+random_pitch = 1.122462
+streams_count = 2
+stream_0/stream = ExtResource("28_xy201")
+stream_1/stream = ExtResource("29_sa0aj")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_uanlc"]
 random_pitch = 1.0594631
@@ -641,6 +650,9 @@ text = "Exit"
 
 [node name="WrongScoopStream" type="AudioStreamPlayer" parent="." unique_id=287486905]
 unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_fe2bc")
+volume_db = -6.0
+pitch_scale = 1.4
 
 [node name="ScoopThrowStream" type="AudioStreamPlayer" parent="." unique_id=1827546130]
 unique_name_in_owner = true
